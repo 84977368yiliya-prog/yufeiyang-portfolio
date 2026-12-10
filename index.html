@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>于飞扬 · AIGC 内容生成作品集</title>
+<style>
+  :root {
+    --bg: #0e1013;
+    --panel: #171a1f;
+    --panel-2: #1d2127;
+    --border: #262a31;
+    --text: #e8eaed;
+    --muted: #9aa0a8;
+    --red: #e0443c;
+    --cyan: #3fd0d8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== 导航 ===== */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(14,16,19,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .nav-brand { font-weight: 700; letter-spacing: .5px; }
+  .nav-brand span { color: var(--red); }
+  .nav-links { display: flex; gap: 22px; font-size: 13.5px; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ===== Hero ===== */
+  header.hero { padding: 64px 0 40px; }
+  .hero .kicker { color: var(--cyan); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .hero h1 { font-size: 38px; font-weight: 800; letter-spacing: 1px; }
+  .hero h1 span { font-size: 18px; font-weight: 400; color: var(--muted); margin-left: 10px; }
+  .hero .role { font-size: 17px; color: var(--text); margin: 12px 0 16px; }
+  .hero .summary { max-width: 720px; color: var(--muted); font-size: 15px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--panel);
+    border-radius: 999px; padding: 7px 15px; font-size: 13.5px; color: var(--text);
+  }
+  .chip b { color: var(--muted); font-weight: 400; margin-right: 6px; }
+
+  /* ===== 区块 ===== */
+  section { padding: 46px 0; border-top: 1px solid var(--border); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .sec-num { color: var(--red); font-weight: 700; font-size: 15px; }
+  .sec-head h2 { font-size: 23px; font-weight: 700; }
+  .sec-sub { color: var(--muted); font-size: 14px; margin: 6px 0 26px; max-width: 760px; }
+  .proj-meta { color: var(--muted); font-size: 13px; }
+
+  /* ===== 视频 ===== */
+  .video-main {
+    width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px;
+    border: 1px solid var(--border); overflow: hidden; margin-bottom: 22px;
+  }
+  .video-main video { width: 100%; height: 100%; display: block; }
+  .video-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; }
+  .video-row .video-main { margin-bottom: 0; }
+
+  /* ===== 图文卡片 ===== */
+  .stat-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+  .stat {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; min-width: 130px;
+  }
+  .stat .n { font-size: 20px; font-weight: 700; color: var(--text); }
+  .stat .l { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .notes { list-style: none; margin-top: 14px; }
+  .notes li { position: relative; padding-left: 18px; color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .notes li::before { content: "·"; position: absolute; left: 4px; color: var(--red); font-weight: 700; }
+  .notes li b { color: var(--text); font-weight: 600; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .g-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .g-card img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
+  .g-card.wide { grid-column: span 2; }
+  .g-card.wide img { aspect-ratio: 16/9; }
+  .g-cap { padding: 9px 13px; font-size: 12.5px; color: var(--muted); }
+
+  /* ===== 短片网格 ===== */
+  .ep-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .ep-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .ep-card video { width: 100%; aspect-ratio: 16/9; display: block; background: #000; }
+  .ep-info { padding: 10px 12px; }
+  .ep-info .t { font-size: 13.5px; font-weight: 600; }
+  .ep-info .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== 能力 ===== */
+  .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cap-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .cap-card h3 { font-size: 14.5px; margin-bottom: 8px; }
+  .cap-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* ===== 页脚 ===== */
+  footer { padding: 40px 0 60px; border-top: 1px solid var(--border); }
+  .foot-contact { display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; margin-top: 14px; }
+  .foot-contact span b { color: var(--muted); font-weight: 400; margin-right: 8px; }
+  .foot-note { margin-top: 18px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .ep-grid { grid-template-columns: repeat(2, 1fr); }
+    .video-row { grid-template-columns: 1fr; }
+    .cap-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="nav-brand">于飞扬 <span>·</span> AIGC</div>
+    <div class="nav-links">
+      <a href="#showreel">机甲样片</a>
+      <a href="#idol">角色资产</a>
+      <a href="#shorts">短片系列</a>
+      <a href="#skills">能力与流程</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="kicker">Portfolio · AI Content Generation</div>
+  <h1>于飞扬 <span>Yu Feiyang</span></h1>
+  <div class="role">应聘方向：AI 内容生成 / AIGC 制作（AI 漫剧）</div>
+  <p class="summary">能独立跑通「角色资产 → 分镜提示词 → 多参考抽卡 → 动态生成 → 剪辑成片」全流程。先锁定角色与场景锚点再批量生成，以资产化方式控制跨批次一致性，全程版本留痕、可交接。</p>
+  <div class="hero-meta">
+    <div class="chip"><b>电话</b>19084977368</div>
+    <div class="chip"><b>邮箱</b>3352890473@qq.com</div>
+    <div class="chip"><b>现居</b>成都新都，可赴武汉</div>
+  </div>
+</header>
+
+<!-- ===== 01 机甲样片 ===== -->
+<section id="showreel">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>科幻机甲对决 · 月表样片</h2></div>
+    <p class="sec-sub">原创双角色科幻短片，18.8 秒，原片 1920×1080。从角色设定、场景锚定到逐秒分镜提示词独立完成；线上为 720p 压缩版。<span class="proj-meta">2026.12</span></p>
+
+    <div class="video-main">
+      <video src="assets/video/showreel.mp4" poster="assets/poster/showreel.jpg" controls preload="metadata"></video>
+    </div>
+
+    <div class="gallery">
+      <div class="g-card"><img src="assets/img/mecha-body.jpg" alt="机甲全身四视图"><div class="g-cap">机甲 · 全身四视图</div></div>
+      <div class="g-card"><img src="assets/img/mecha-front.jpg" alt="机甲正面立绘"><div class="g-cap">机甲 · 正面立绘</div></div>
+      <div class="g-card"><img src="assets/img/kaiju-body.jpg" alt="巨兽全身四视图"><div class="g-cap">巨兽 · 全身四视图</div></div>
+      <div class="g-card"><img src="assets/img/size-compare.jpg" alt="双角色体型比例对照"><div class="g-cap">双角色体型比例对照</div></div>
+      <div class="g-card"><img src="assets/img/mecha-head.jpg" alt="机甲头部四视"><div class="g-cap">机甲 · 头部四视</div></div>
+      <div class="g-card"><img src="assets/img/kaiju-head.jpg" alt="巨兽头部四视"><div class="g-cap">巨兽 · 头部四视</div></div>
+      <div class="g-card wide"><img src="assets/img/scene-a.jpg" alt="月表场景锚定板 · 平视全景"><div class="g-cap">月表场景锚定板 · 平视全景</div></div>
+      <div class="g-card wide"><img src="assets/img/scene-b.jpg" alt="月表场景锚定板 · 高位俯视"><div class="g-cap">月表场景锚定板 · 高位俯视</div></div>
+      <div class="g-card"><img src="assets/img/scene-c.jpg" alt="场景锚定板 · 低机位侧角"><div class="g-cap">场景锚定板 · 低机位侧角</div></div>
+      <div class="g-card"><img src="assets/img/scene-d.jpg" alt="场景锚定板 · 侧后角度"><div class="g-cap">场景锚定板 · 侧后角度</div></div>
+      <div class="g-card"><img src="assets/img/art-red.jpg" alt="关键概念稿 · 红黑斩击"><div class="g-cap">关键概念稿 · 红黑斩击</div></div>
+      <div class="g-card"><img src="assets/img/art-purple.jpg" alt="关键概念稿 · 紫电疾袭"><div class="g-cap">关键概念稿 · 紫电疾袭</div></div>
+      <div class="g-card"><img src="assets/img/art-slash.jpg" alt="关键概念稿 · 能量斩"><div class="g-cap">关键概念稿 · 能量斩</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 虚拟偶像资产工程 ===== -->
+<section id="idol">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>原创虚拟偶像角色资产工程</h2></div>
+    <p class="sec-sub">从 0 搭建可直接交接下游制作的角色资产库：角色圣经、交付级四视图、动作与表情库、资产台账，并以锁定脸模作为唯一身份锚点。<span class="proj-meta">2026.07–08</span></p>
+
+    <div class="video-row">
+      <div class="video-main">
+        <video src="assets/video/idol-dance.mp4" poster="assets/poster/idol-dance.jpg" controls preload="metadata"></video>
+      </div>
+      <div>
+        <div class="stat-row">
+          <div class="stat"><div class="n">124</div><div class="l">张交付资产图</div></div>
+          <div class="stat"><div class="n">27</div><div class="l">份规格 / 验收文档</div></div>
+          <div class="stat"><div class="n">269</div><div class="l">条资产台账记录</div></div>
+        </div>
+        <ul class="notes">
+          <li><b>四视图母板</b>4K 2160×3840，含 T 姿四视图、手部 / 脚部特写、全身动作库、面部表情库，均已锁定版本</li>
+          <li><b>脸模锁定 v1.2</b> 写入 SHA-256 校验，后续服饰与动作均以锁定脸模为唯一身份锚点，解决跨批次身份漂移</li>
+          <li>输出 3 套服装四视图方案；另有 7680×4320 动态母版 16.5 秒</li>
+          <li>用即梦完成「只替换背景、保持人物与动作不变」的局部改写</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="g-card"><img src="assets/img/idol-avatar.jpg" alt="虚拟偶像头像"><div class="g-cap">角色头像</div></div>
+      <div class="g-card wide"><img src="assets/img/idol-poster.jpg" alt="角色海报"><div class="g-cap">角色概念海报</div></div>
+      <div class="g-card"><img src="assets/img/idol-outfit.jpg" alt="服装四视图方案"><div class="g-cap">服装四视图方案 · 复古棕砂</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 AI 短片系列 ===== -->
+<section id="shorts">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>AI 短片系列 · 8 集成片</h2></div>
+    <p class="sec-sub">独立完成选题、提示词、抽卡筛选、剪辑节奏与成片输出，按集迭代版本（v2 / v3）。8 集累计约 216 秒，1280×720，单集 11.7–60 秒。<span class="proj-meta">2026.11–12</span></p>
+    <div class="ep-grid">
+      <div class="ep-card"><video src="assets/video/ep01.mp4" poster="assets/poster/ep01.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP01 · 雨林飞瀑</div><div class="d">60 秒 · 含音轨</div></div></div>
+      <div class="ep-card"><video src="assets/video/ep02.mp4" poster="assets/poster/ep02.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP02 · 梯田暮色</div><div class="d">26 秒</div></div></div>
+      <div class="ep-card"><video src="assets/video/ep03.mp4" poster="assets/poster/ep03.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP03 · 雪山云海</div><div class="d">18 秒</div></div></div>
+      <div class="ep-card"><video src="assets/video/ep04.mp4" poster="assets/poster/ep04.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP04 · 海岸独行</div><div class="d">28 秒</div></div></div>
+      <div class="ep-card"><video src="assets/video/ep05.mp4" poster="assets/poster/ep05.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP05 · 草原马群</div><div class="d">11.7 秒</div></div></div>
+      <div class="ep-card"><video src="assets/video/ep06.mp4" poster="assets/poster/ep06.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP06 · 火山熔岩</div><div class="d">28 秒</div></div></div>
+      <div class="ep-card"><video src="assets/video/ep07.mp4" poster="assets/poster/ep07.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP07 · 怒海礁石</div><div class="d">24 秒</div></div></div>
+      <div class="ep-card"><video src="assets/video/ep08.mp4" poster="assets/poster/ep08.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP08 · 长城晨雾</div><div class="d">20 秒</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 能力与流程 ===== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>能力与工作方式</h2></div>
+    <p class="sec-sub">以资产化方式做内容：先锁定身份锚点再批量生成，减少重复抽卡与返工；版本、来源工具与验收记录全程留痕，便于交接与返修。</p>
+    <div class="cap-grid">
+      <div class="cap-card"><h3>视频生成</h3><p>Seedance 2.5 全能参考（多模态参考）；即梦局部改写、背景替换。</p></div>
+      <div class="cap-card"><h3>图像生成</h3><p>Seedream、即梦；角色四视图、T 姿四视图、表情库与动作库产出。</p></div>
+      <div class="cap-card"><h3>一致性控制</h3><p>人物 / 服装 / 场景分离引用；脸模锁定作为唯一身份锚点；逐秒动作与镜头描述；负面约束清单。</p></div>
+      <div class="cap-card"><h3>资产与流程</h3><p>角色圣经、YAML 规格、版本锁定、SHA-256 校验、资产台账与变更记录。</p></div>
+      <div class="cap-card"><h3>后期剪辑</h3><p>剪映：剪辑、卡点、字幕、音效；支持 8K 母版导出。</p></div>
+      <div class="cap-card"><h3>文本创作</h3><p>剧本拆解、分镜描述、提示词撰写；长篇 AI 辅助创作：小说初稿约 6.7 万字（137 页）、约 31 万字全书大纲。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>联系</h2></div>
+    <div class="foot-contact">
+      <span><b>电话</b>19084977368</span>
+      <span><b>邮箱</b>3352890473@qq.com</span>
+      <span><b>意向城市</b>武汉</span>
+    </div>
+    <p class="foot-note">到岗说明：目前在成都，需完成租房与安置后赴武汉到岗，具体时间可与用人方协商。</p>
+  </div>
+</footer>
+
+</body>
+</html>

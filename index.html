@@ -98,6 +98,11 @@
   .ep-info .t { font-size: 13.5px; font-weight: 600; }
   .ep-info .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
+  /* ===== 竖屏仿真人 ===== */
+  .vert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .vert-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .vert-card video { width: 100%; aspect-ratio: 9/16; display: block; background: #000; }
+
   /* ===== 能力 ===== */
   .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .cap-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
@@ -113,6 +118,7 @@
   @media (max-width: 900px) {
     .gallery { grid-template-columns: repeat(2, 1fr); }
     .ep-grid { grid-template-columns: repeat(2, 1fr); }
+    .vert-grid { grid-template-columns: repeat(3, 1fr); }
     .video-row { grid-template-columns: 1fr; }
     .cap-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
@@ -128,6 +134,7 @@
       <a href="#showreel">机甲样片</a>
       <a href="#idol">角色资产</a>
       <a href="#shorts">短片系列</a>
+      <a href="#human">仿真人片段</a>
       <a href="#skills">能力与流程</a>
       <a href="#contact">联系</a>
     </div>
@@ -225,10 +232,25 @@
   </div>
 </section>
 
-<!-- ===== 04 能力与流程 ===== -->
+<!-- ===== 04 AI 仿真人竖屏片段 ===== -->
+<section id="human">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>AI 仿真人竖屏片段</h2></div>
+    <p class="sec-sub">同一锁定身份锚点下的竖屏人像生成测试：多参考图绑定脸模，按景别与场景拆分镜头，逐秒描述动作与光线，多版本抽卡筛选后输出。5 条片段均为 720×1280，时长 6.0–26.9 秒。<span class="proj-meta">2026.11–12</span></p>
+    <div class="vert-grid">
+      <div class="vert-card"><video src="assets/video/vert01.mp4" poster="assets/poster/vert01.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 01 · 近景人像</div><div class="d">26.9 秒 · 720×1280</div></div></div>
+      <div class="vert-card"><video src="assets/video/vert02.mp4" poster="assets/poster/vert02.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 02 · 半身人像</div><div class="d">7.1 秒 · 720×1280</div></div></div>
+      <div class="vert-card"><video src="assets/video/vert03.mp4" poster="assets/poster/vert03.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 03 · 近景人像</div><div class="d">6.0 秒 · 720×1280</div></div></div>
+      <div class="vert-card"><video src="assets/video/vert04.mp4" poster="assets/poster/vert04.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 04 · 节日造型</div><div class="d">9.0 秒 · 720×1280</div></div></div>
+      <div class="vert-card"><video src="assets/video/vert05.mp4" poster="assets/poster/vert05.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 05 · 半身人像</div><div class="d">6.0 秒 · 720×1280</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 能力与流程 ===== -->
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">04</span><h2>能力与工作方式</h2></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2>能力与工作方式</h2></div>
     <p class="sec-sub">以资产化方式做内容：先锁定身份锚点再批量生成，减少重复抽卡与返工；版本、来源工具与验收记录全程留痕，便于交接与返修。</p>
     <div class="cap-grid">
       <div class="cap-card"><h3>视频生成</h3><p>Seedance 2.5 全能参考（多模态参考）；即梦局部改写、背景替换。</p></div>
@@ -243,7 +265,7 @@
 
 <footer id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">05</span><h2>联系</h2></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2>联系</h2></div>
     <div class="foot-contact">
       <span><b>电话</b>19084977368</span>
       <span><b>邮箱</b>3352890473@qq.com</span>

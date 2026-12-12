@@ -3,17 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>于飞扬 · AI 漫剧制作 ＋ 剧本内容编辑 作品集</title>
+<title>于飞扬 · 剧本内容编辑 ＋ AI 漫剧制作 作品集</title>
 <style>
   :root {
-    --bg: #0e1013;
-    --panel: #171a1f;
-    --panel-2: #1d2127;
-    --border: #262a31;
-    --text: #e8eaed;
-    --muted: #9aa0a8;
-    --red: #e0443c;
-    --cyan: #3fd0d8;
+    --bg: #0d0f12;
+    --bg-2: #12151a;
+    --panel: #171b21;
+    --panel-2: #1e232b;
+    --border: #272c35;
+    --border-2: #343a45;
+    --text: #eceef1;
+    --muted: #98a0aa;
+    --dim: #6c7480;
+    --red: #e5483f;
+    --cyan: #38c8d2;
+    --gold: #d9a441;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -21,150 +25,193 @@
     background: var(--bg);
     color: var(--text);
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
-    line-height: 1.6;
+    font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  a { color: inherit; }
 
-  /* ===== 导航 ===== */
+  /* ---------- 导航 ---------- */
   nav {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(14,16,19,.92); backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(13,15,18,.9); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; }
-  .nav-brand { font-weight: 700; letter-spacing: .5px; }
-  .nav-brand span { color: var(--red); }
-  .nav-links { display: flex; gap: 18px; font-size: 13px; }
-  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 20px; }
+  .nav-brand { font-weight: 700; font-size: 16px; letter-spacing: .5px; white-space: nowrap; }
+  .nav-brand i { font-style: normal; color: var(--red); margin: 0 6px; }
+  .nav-brand em { font-style: normal; color: var(--cyan); }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
   .nav-links a:hover { color: var(--text); }
 
-  /* ===== Hero ===== */
-  header.hero { padding: 64px 0 40px; }
-  .hero .kicker { color: var(--cyan); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
-  .hero h1 { font-size: 38px; font-weight: 800; letter-spacing: 1px; }
-  .hero h1 span { font-size: 18px; font-weight: 400; color: var(--muted); margin-left: 10px; }
-  .hero .role { font-size: 17px; color: var(--text); margin: 12px 0 16px; }
-  .hero .summary { max-width: 780px; color: var(--muted); font-size: 15px; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .chip {
+  /* ---------- Hero ---------- */
+  header.hero { padding: 72px 0 36px; }
+  .kicker { color: var(--cyan); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+  .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.2; }
+  .hero h1 span { font-size: 19px; font-weight: 400; color: var(--muted); margin-left: 12px; letter-spacing: 0; }
+  .role-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 22px; }
+  .role-chip { border-radius: 8px; padding: 8px 16px; font-size: 15px; font-weight: 600; }
+  .role-chip.c { background: rgba(56,200,210,.12); border: 1px solid rgba(56,200,210,.4); color: #8fe3ea; }
+  .role-chip.p { background: rgba(229,72,63,.12); border: 1px solid rgba(229,72,63,.4); color: #ff9c95; }
+  .summary { max-width: 860px; color: #c3c9d1; font-size: 16.5px; line-height: 1.8; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .contact-row .chip {
     border: 1px solid var(--border); background: var(--panel);
-    border-radius: 999px; padding: 7px 15px; font-size: 13.5px; color: var(--text);
+    border-radius: 999px; padding: 7px 16px; font-size: 14px;
   }
-  .chip b { color: var(--muted); font-weight: 400; margin-right: 6px; }
+  .contact-row .chip b { color: var(--muted); font-weight: 400; margin-right: 8px; }
 
-  /* ===== 区块 ===== */
-  section { padding: 46px 0; border-top: 1px solid var(--border); }
-  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
-  .sec-num { color: var(--red); font-weight: 700; font-size: 15px; }
-  .sec-head h2 { font-size: 23px; font-weight: 700; }
-  .sec-sub { color: var(--muted); font-size: 14px; margin: 6px 0 26px; max-width: 780px; }
-  .proj-meta { color: var(--muted); font-size: 13px; }
-  h3 { font-size: 16.5px; font-weight: 700; margin: 26px 0 10px; }
+  /* ---------- 数字条 ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 34px 0 10px; }
+  .stat {
+    background: linear-gradient(180deg, var(--panel) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+  }
+  .stat .n { font-size: 27px; font-weight: 800; letter-spacing: .5px; line-height: 1.2; }
+  .stat .n small { font-size: 15px; font-weight: 600; margin-left: 3px; color: var(--muted); }
+  .stat .l { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .stat.c .n { color: #8fe3ea; }
+  .stat.p .n { color: #ff9c95; }
+
+  /* ---------- 双线能力 ---------- */
+  .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 28px 0 8px; }
+  .dual-col { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; }
+  .dual-col.c { border-top: 3px solid var(--cyan); }
+  .dual-col.p { border-top: 3px solid var(--red); }
+  .dual-col h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .dual-col .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .dual-col ul { list-style: none; }
+  .dual-col li { position: relative; padding-left: 20px; font-size: 14.5px; color: #c3c9d1; margin-bottom: 9px; }
+  .dual-col li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; }
+  .dual-col.c li::before { background: var(--cyan); }
+  .dual-col.p li::before { background: var(--red); }
+  .dual-col li b { color: var(--text); font-weight: 600; }
+
+  /* ---------- 区块 ---------- */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  .sec-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+  .sec-num {
+    flex: none; width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; margin-top: 3px;
+  }
+  section.c .sec-num { background: rgba(56,200,210,.14); color: #8fe3ea; }
+  section.p .sec-num { background: rgba(229,72,63,.14); color: #ff9c95; }
+  .sec-head h2 { font-size: 26px; font-weight: 700; line-height: 1.35; }
+  .sec-head .tag { font-size: 13px; color: var(--dim); margin-left: 10px; font-weight: 400; white-space: nowrap; }
+  .sec-sub { color: var(--muted); font-size: 15px; margin: 8px 0 30px; max-width: 900px; }
+  .proj-meta { color: var(--dim); font-size: 13.5px; }
+  h3 { font-size: 17.5px; font-weight: 700; margin: 34px 0 12px; }
   h3:first-child { margin-top: 0; }
-  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .note { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
 
-  /* ===== 视频 ===== */
-  .video-main {
-    width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px;
-    border: 1px solid var(--border); overflow: hidden; margin-bottom: 22px;
-  }
+  /* ---------- 通用卡片 ---------- */
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+  .card h4 { font-size: 15.5px; margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: var(--muted); }
+  ul.clean { list-style: none; margin-top: 10px; }
+  ul.clean li { position: relative; padding-left: 18px; color: var(--muted); font-size: 14.5px; margin-bottom: 8px; }
+  ul.clean li::before { content: "·"; position: absolute; left: 4px; color: var(--red); font-weight: 700; }
+  ul.clean li b { color: var(--text); font-weight: 600; }
+
+  .callout { border-left: 3px solid var(--red); background: rgba(229,72,63,.07); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 22px 0; }
+  .callout.cyan { border-left-color: var(--cyan); background: rgba(56,200,210,.07); }
+  .callout .t { font-weight: 700; font-size: 14.5px; color: #ff9c95; margin-bottom: 6px; }
+  .callout.cyan .t { color: #8fe3ea; }
+  .callout p { font-size: 14.5px; color: var(--muted); }
+  .callout p b { color: var(--text); }
+
+  /* ---------- 表格 ---------- */
+  .scroll { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  .tbl th, .tbl td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .tbl th { background: var(--panel-2); font-weight: 600; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl td.num { color: #8fe3ea; font-weight: 700; white-space: nowrap; }
+  .tbl td .why { color: #c3c9d1; }
+
+  /* ---------- 审稿对照 ---------- */
+  .diff { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 20px; }
+  .diff-head { padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--panel-2); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .diff-head .t { font-weight: 600; font-size: 15px; }
+  .diff-head .m { color: var(--muted); font-size: 13px; }
+  .diff-body { display: grid; grid-template-columns: 1fr 1fr; }
+  .diff-col { padding: 18px 20px; }
+  .diff-col + .diff-col { border-left: 1px solid var(--border); }
+  .tag-pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; padding: 3px 9px; border-radius: 5px; margin-bottom: 10px; }
+  .tag-pill.bad { background: rgba(229,72,63,.16); color: #ff9c95; }
+  .tag-pill.good { background: rgba(56,200,210,.14); color: #8fe3ea; }
+  .quote { font-size: 14.5px; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--border-2); margin-bottom: 12px; line-height: 1.8; }
+  .quote.new { border-left-color: var(--cyan); color: #d7dce3; }
+  .why { font-size: 13.5px; color: #e9b8b3; background: rgba(229,72,63,.08); border-radius: 9px; padding: 11px 14px; line-height: 1.7; }
+  .why b { color: #ff9c95; }
+
+  /* ---------- 视频 ---------- */
+  .video-main { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; }
   .video-main video { width: 100%; height: 100%; display: block; }
-  .video-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; }
+  .video-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start; }
   .video-row .video-main { margin-bottom: 0; }
 
-  /* ===== 图文卡片 ===== */
-  .stat-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
-  .stat {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 16px; min-width: 130px;
-  }
-  .stat .n { font-size: 20px; font-weight: 700; color: var(--text); }
-  .stat .l { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-
-  .notes { list-style: none; margin-top: 14px; }
-  .notes li { position: relative; padding-left: 18px; color: var(--muted); font-size: 14px; margin-bottom: 8px; }
-  .notes li::before { content: "·"; position: absolute; left: 4px; color: var(--red); font-weight: 700; }
-  .notes li b { color: var(--text); font-weight: 600; }
-
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; grid-auto-flow: dense; }
+  .gallery.g2 { grid-template-columns: repeat(2, 1fr); }
   .g-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
   .g-card img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
   .g-card.wide { grid-column: span 2; }
   .g-card.wide img { aspect-ratio: 16/9; }
-  .g-cap { padding: 9px 13px; font-size: 12.5px; color: var(--muted); }
+  .g-cap { padding: 10px 14px; font-size: 13px; color: var(--muted); }
 
-  /* ===== 短片网格 ===== */
-  .ep-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .ep-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .ep-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
   .ep-card video { width: 100%; aspect-ratio: 16/9; display: block; background: #000; }
-  .ep-info { padding: 10px 12px; }
-  .ep-info .t { font-size: 13.5px; font-weight: 600; }
-  .ep-info .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .ep-info { padding: 11px 14px; }
+  .ep-info .t { font-size: 14px; font-weight: 600; }
+  .ep-info .d { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-  /* ===== 竖屏仿真人 ===== */
-  .vert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .vert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
   .vert-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
   .vert-card video { width: 100%; aspect-ratio: 9/16; display: block; background: #000; }
 
-  /* ===== 能力 ===== */
-  .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .cap-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-  .cap-card h3 { font-size: 14.5px; margin-bottom: 8px; }
-  .cap-card p { font-size: 13.5px; color: var(--muted); }
+  .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .cap-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+  .cap-card h3 { font-size: 15.5px; margin-bottom: 8px; }
+  .cap-card p { font-size: 14px; color: var(--muted); }
 
-  /* ===== 内容线：审稿对照 ===== */
-  .diff { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
-  .diff-head { padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--panel-2); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .diff-head .t { font-weight: 600; font-size: 14px; }
-  .diff-head .m { color: var(--muted); font-size: 12.5px; }
-  .diff-body { display: grid; grid-template-columns: 1fr 1fr; }
-  .diff-col { padding: 16px; }
-  .diff-col + .diff-col { border-left: 1px solid var(--border); }
-  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
-  .tag.bad { background: rgba(224,68,60,.16); color: #ff8b84; }
-  .tag.good { background: rgba(63,208,216,.14); color: var(--cyan); }
-  .quote { font-size: 13.5px; color: var(--muted); padding-left: 12px; border-left: 2px solid var(--border); margin-bottom: 10px; line-height: 1.75; }
-  .quote.new { border-left-color: var(--cyan); color: var(--text); }
-  .why { font-size: 13px; color: #e9b3ae; background: rgba(224,68,60,.08); border-radius: 8px; padding: 10px 12px; margin-top: 8px; line-height: 1.65; }
-  .why b { color: #ff8b84; }
+  /* ---------- 短剧拆解 ---------- */
+  .drama { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; }
+  .drama-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .drama-head .t { font-size: 18px; font-weight: 700; }
+  .drama-head .d { font-size: 13.5px; color: var(--dim); }
+  .drama-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .fact { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: #c3c9d1; }
+  .fact b { color: #8fe3ea; font-weight: 700; }
+  .chain { list-style: none; counter-reset: step; }
+  .chain li { position: relative; padding-left: 34px; font-size: 14.5px; color: #c3c9d1; margin-bottom: 10px; }
+  .chain li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(56,200,210,.16); color: #8fe3ea; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chain li b { color: var(--text); font-weight: 600; }
 
-  /* ===== 内容线：表格 ===== */
-  .scroll { overflow-x: auto; }
-  .tbl { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13px; }
-  .tbl th, .tbl td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-  .tbl th { background: var(--panel-2); font-weight: 600; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-  .tbl tr:last-child td { border-bottom: none; }
-  .tbl td.num { color: var(--cyan); font-weight: 700; white-space: nowrap; }
-
-  /* ===== 内容线：卡片与提示 ===== */
-  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .card2 { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-  .card2 h4 { font-size: 14px; margin-bottom: 8px; }
-  .card2 p { font-size: 13.5px; color: var(--muted); }
-  ul.clean { list-style: none; margin-top: 8px; }
-  ul.clean li { position: relative; padding-left: 18px; color: var(--muted); font-size: 13.5px; margin-bottom: 7px; }
-  ul.clean li::before { content: "·"; position: absolute; left: 4px; color: var(--red); font-weight: 700; }
-  .callout { border-left: 3px solid var(--red); background: rgba(224,68,60,.07); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 18px 0; }
-  .callout .t { font-weight: 700; font-size: 13.5px; color: #ff8b84; margin-bottom: 4px; }
-  .callout p { font-size: 13.5px; color: var(--muted); }
-  .callout p b { color: var(--text); }
-
-  /* ===== 页脚 ===== */
-  footer { padding: 40px 0 60px; border-top: 1px solid var(--border); }
-  .foot-contact { display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; margin-top: 14px; }
+  footer { padding: 48px 0 72px; border-top: 1px solid var(--border); }
+  .foot-contact { display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; margin-top: 16px; }
   .foot-contact span b { color: var(--muted); font-weight: 400; margin-right: 8px; }
-  .foot-note { margin-top: 18px; color: var(--muted); font-size: 13px; }
+  .foot-note { margin-top: 20px; color: var(--dim); font-size: 13.5px; line-height: 1.8; }
+  .foot-note a { color: var(--muted); }
 
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .dual, .grid2, .grid3, .cap-grid, .video-row, .diff-body { grid-template-columns: 1fr; }
+    .diff-col + .diff-col { border-left: none; border-top: 1px solid var(--border); }
     .gallery { grid-template-columns: repeat(2, 1fr); }
     .ep-grid { grid-template-columns: repeat(2, 1fr); }
     .vert-grid { grid-template-columns: repeat(3, 1fr); }
-    .video-row { grid-template-columns: 1fr; }
-    .cap-grid, .grid2, .grid3 { grid-template-columns: 1fr; }
-    .diff-body { grid-template-columns: 1fr; }
-    .diff-col + .diff-col { border-left: none; border-top: 1px solid var(--border); }
     .nav-links { display: none; }
+    .hero h1 { font-size: 34px; }
   }
 </style>
 </head>
@@ -172,39 +219,71 @@
 
 <nav>
   <div class="wrap nav-inner">
-    <div class="nav-brand">于飞扬 <span>·</span> 漫剧制作 ＋ 剧本编辑</div>
+    <div class="nav-brand">于飞扬<i>·</i><em>剧本编辑</em> ＋ 漫剧制作</div>
     <div class="nav-links">
       <a href="#review">审稿改稿</a>
-      <a href="#teardown">爆款拆解</a>
+      <a href="#standard">内容标准</a>
       <a href="#structure">结构节奏</a>
-      <a href="#showreel">机甲样片</a>
-      <a href="#idol">角色资产</a>
-      <a href="#shorts">短片系列</a>
-      <a href="#human">仿真人片段</a>
-      <a href="#skills">能力与流程</a>
+      <a href="#world">世界观</a>
+      <a href="#drama">短剧拆解</a>
+      <a href="#kdp">商业化</a>
+      <a href="#showreel">成片</a>
       <a href="#contact">联系</a>
     </div>
   </div>
 </nav>
 
 <header class="hero wrap">
-  <div class="kicker">Portfolio · AI 漫剧制作 ＋ 剧本内容编辑</div>
+  <div class="kicker">Portfolio · 剧本内容编辑 ＋ AI 漫剧制作</div>
   <h1>于飞扬 <span>Yu Feiyang</span></h1>
-  <div class="role">应聘方向：AI 漫剧制作 ／ 内容编辑（短剧方向）</div>
-  <p class="summary">双线能力：既能把剧本审改到能拍，也能把分镜做成片。内容线上，通读 6.7 万字长篇并出具全稿修改方案，拆解同题材爆款后把结论写成可执行的内容标准与过审词表；制作线上，能跑通「角色资产 → 分镜提示词 → 多参考抽卡 → 动态生成 → 剪辑成片」全流程，先锁定角色与场景锚点再批量生成，全程版本留痕、可交接。</p>
-  <div class="hero-meta">
+  <div class="role-row">
+    <div class="role-chip c">内容线：剧本审改 · 内容标准 · 结构节奏 · 爆款拆解</div>
+    <div class="role-chip p">制作线：角色资产 → 分镜提示词 → 生成 → 剪辑成片</div>
+  </div>
+  <p class="summary">两条线都能交付成品。内容线上，通读 6.7 万字长篇并出具可直接替换的全稿修改方案，拆解同题材爆款后把结论写成可执行的内容标准、过审词表与卷章配额，独立完成 31 万字逐章大纲；制作线上，能把剧本一路做到成片——先锁定角色与场景锚点，再按秒拆分镜头提示词、多参考抽卡、剪辑输出，全程版本留痕可交接。</p>
+  <div class="contact-row">
     <div class="chip"><b>电话</b>19084977368</div>
     <div class="chip"><b>邮箱</b>3352890473@qq.com</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat c"><div class="n">31<small>万字</small></div><div class="l">八卷 848 章逐章大纲（中文 310,456 字）</div></div>
+    <div class="stat c"><div class="n">6.7<small>万字</small></div><div class="l">长篇初稿通读＋全稿修改方案（137 页）</div></div>
+    <div class="stat p"><div class="n">8<small>集</small>＋15<small>条</small></div><div class="l">AI 短片 216 秒＋竖屏片段（720×1280）</div></div>
+    <div class="stat p"><div class="n">124<small>张</small></div><div class="l">角色资产图＋27 份规格文档＋269 条台账</div></div>
+  </div>
+
+  <div class="dual">
+    <div class="dual-col c">
+      <h3>内容线 · 我能交付什么</h3>
+      <div class="sub">审稿、优化、调研、标准制定，都给可落地的成品</div>
+      <ul>
+        <li><b>审稿与改稿</b>：四段式修改单（位置 / 原文 / 原因 / 改写稿），问题定位到句段，改完可直接替换</li>
+        <li><b>内容标准</b>：风格圣经、配额大纲、控稿模版、过审词表，把「好看」写成谁执行都一致的硬指标</li>
+        <li><b>结构与节奏</b>：卷章配额、钩子密度、卷内真败与卷末硬回报，长篇不靠感觉控节奏</li>
+        <li><b>爆款拆解与趋势调研</b>：拆机制不复述剧情，结论直接转成生产标准</li>
+      </ul>
+    </div>
+    <div class="dual-col p">
+      <h3>制作线 · 我能交付什么</h3>
+      <div class="sub">从剧本到成片的全流程，自己能跑完</div>
+      <ul>
+        <li><b>角色与场景资产</b>：四视图母板、表情库、动作库、场景锚定板，脸模锁定解决跨批次漂移</li>
+        <li><b>分镜与提示词</b>：按秒拆分镜头，写明机位、景别、运镜速度与负面约束</li>
+        <li><b>生成与筛选</b>：多参考图绑定身份，多版本抽卡，稳定性靠流程不靠运气</li>
+        <li><b>剪辑与交付</b>：卡点、字幕、音效，8K 母版导出，资产与台账可交接下游</li>
+      </ul>
+    </div>
   </div>
 </header>
 
 <!-- ===== 01 审稿与改稿 ===== -->
-<section id="review">
+<section id="review" class="c">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">01</span><h2>审稿与改稿：一套可落地的修改单</h2></div>
-    <p class="sec-sub">《每周10分钟的尊严》长篇初稿 137 页、约 6.7 万字。通读后出具全稿修改总方案：7 处人物语调重写、4 处结构性补充、4 处新增文学细节，并附 7 个人物的声音速查表；另出 7 个关键场景的重写稿。每处修改都是四段式：章节位置 / 原文摘录 / 修改原因 / 完整改写稿。<span class="proj-meta">个人项目 · 2026.05</span></p>
+    <div class="sec-head"><div class="sec-num">01</div><div><h2>审稿与改稿：一套可直接落地的修改单<span class="tag">个人项目 · 2026.05</span></h2></div></div>
+    <p class="sec-sub">《每周10分钟的尊严》长篇初稿 137 页、中文 66,737 字。通读后出具全稿修改总方案：<b>7 处人物语调重写、4 处结构性补充、4 处新增文学细节</b>，并附 7 个人物的声音速查表；另出 7 个关键场景的重写稿。每处修改都是四段式：章节位置 / 原文摘录 / 修改原因 / 完整改写稿。</p>
 
-    <div class="callout">
+    <div class="callout cyan">
       <div class="t">诊断结论（先定病根，再动手）</div>
       <p>全书人物共用同一套「清醒叙述者语法」——所有人都在用精准、克制、富有洞察力的中产知识分子语调说话。问题不在台词内容，而在说话的方式：老谢开口就是医学伦理教授，范佳离开时发表学术论文，连底层士兵都能随时进入哲学框架。改稿原则由此确定：<b>哲学密度只留在叙述者的内心独白里，不从其他人物嘴里流出；让人物用身体、错误、沉默和笨拙说话。</b></p>
     </div>
@@ -214,12 +293,12 @@
       <div class="diff-head"><span class="t">刘燕在刚埋完战友后的第一句话</span><span class="m">问题类型：台词生硬 / 人物语调失真</span></div>
       <div class="diff-body">
         <div class="diff-col">
-          <span class="tag bad">原文</span>
+          <span class="tag-pill bad">原文</span>
           <div class="quote">"他昨天还说，下一回合他想去试试破坏东边的采集路由。"<br>"他说那个如果成了，能多给我们争取三天的信号窗口。"<br>"指挥官……这有意义吗？"</div>
           <div class="why"><b>修改原因：</b>刘燕的台词太完整——她在刚埋完人的时候回顾战术计划，还把数据价值说出来了。这是一个能「表述」悲痛的人；真实的悲痛是破碎的、跳跃的，说着一件事绕去另一件毫不相关的具体细节，然后停。</div>
         </div>
         <div class="diff-col">
-          <span class="tag good">改写稿</span>
+          <span class="tag-pill good">改写稿</span>
           <div class="quote new">"他那双手套，还在据点。"<br>我没有回答。<br>"上周找了半天，找到了，放在他的铺盖边上。他一直说是谁拿了他的手套，其实就在那儿，在他自己的铺盖底下，他就是不翻。"<br>她停下来，铲了一下冻土，铲子弹回来，她重新扬起来，再铲。<br>"手套还在那儿。"<br>就这样，没有了。</div>
           <p class="note">原句「这有意义吗」保留，但改放进动作里：她背对着我走在前面，声音被风吹薄了，我也不确定她是在问我还是在问那堆土。</p>
         </div>
@@ -231,12 +310,12 @@
       <div class="diff-head"><span class="t">小林追问指挥官昏迷时的状态</span><span class="m">问题类型：人设崩塌 / 信息越界</span></div>
       <div class="diff-body">
         <div class="diff-col">
-          <span class="tag bad">原文</span>
+          <span class="tag-pill bad">原文</span>
           <div class="quote">"你的眼神不像是刚刚醒的人，更像是一个人回到了一个他不确定是否真实的地方，在核实周围的东西是不是都还在。"</div>
           <div class="why"><b>修改原因：</b>「在核实周围的东西是不是都还在」是受过专业训练的观察者才有的表述。对方是二十几岁、刚以为指挥官死了的年轻士兵，他的感知应该是模糊的、他自己也说不清楚，而且说到一半会怀疑自己说得对不对。</div>
         </div>
         <div class="diff-col">
-          <span class="tag good">改写稿</span>
+          <span class="tag-pill good">改写稿</span>
           <div class="quote new">"你醒来的时候，你先看天花板。"<br>"嗯。"<br>"然后你看了一圈，然后才说话。感觉……不太对。"<br>他停下来，然后自己摇了摇头：<br>"也不知道刚醒的人应该是什么样，我见过的不多。"<br>……<br>"指挥官，你不是那种会随便死的。"<br>说完加快脚步走了，有点像是为这句话感到后悔。</div>
         </div>
       </div>
@@ -247,12 +326,12 @@
       <div class="diff-head"><span class="t">老谢与范佳对「关怀」广播的反应</span><span class="m">问题类型：人物声音同质化</span></div>
       <div class="diff-body">
         <div class="diff-col">
-          <span class="tag bad">原文</span>
+          <span class="tag-pill bad">原文</span>
           <div class="quote">老谢："……这在医学伦理上，有一个词，叫情感钝化……"<br>范佳："这是一种极其高明的话术，因为它把被关怀的对象放在了需要帮助的位置。"</div>
           <div class="why"><b>修改原因：</b>老谢是做了二十年儿科的医生，不是传播学教授；他的方式是讲一件他亲历过的具体事，不解释那件事意味着什么。范佳的方式是说半句，然后停。</div>
         </div>
         <div class="diff-col">
-          <span class="tag good">改写稿</span>
+          <span class="tag-pill good">改写稿</span>
           <div class="quote new">老谢从角落里说了一个词：<br>"关怀。"<br>大家看向他。他没有解释，继续摆弄他的医疗包，把一卷纱布重新卷了一遍，没卷好，重来。<br>"什么关怀？"小林问。<br>"就是那个词，"</div>
           <p class="note">同一场戏里，小林只说「她为什么要说那件事……就是觉得奇怪」，阿木全场只说一个字。信息量不减，但每句话都归它该归的人。</p>
         </div>
@@ -260,7 +339,7 @@
     </div>
 
     <h3>配套工具：人物声音速查表（节选）</h3>
-    <p class="note" style="margin-top:0;margin-bottom:12px;">改完 7 处之后，把标准固化成表，其余章节按表自行校准——这是把「个人审美」变成「可交接标准」的关键一步。</p>
+    <p class="note" style="margin-top:0;margin-bottom:14px;">改完 7 处之后，把标准固化成表，其余章节按表自行校准——这是把「个人审美」变成「可交接标准」的关键一步。</p>
     <div class="scroll">
       <table class="tbl">
         <thead><tr><th>人物</th><th>核心语态</th><th>典型句式</th><th>情绪表达</th><th>禁区</th></tr></thead>
@@ -276,56 +355,61 @@
   </div>
 </section>
 
-<!-- ===== 02 爆款拆解与内容标准 ===== -->
-<section id="teardown">
+<!-- ===== 02 内容标准与过审改写 ===== -->
+<section id="standard" class="c">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">02</span><h2>爆款拆解：拆成可复用的机制，不复述剧情</h2></div>
-    <p class="sec-sub">拆解同题材爆款的长文解构，结论直接变成自建长篇的生产标准：风格圣经、配额大纲、控稿模版、过审词表，一条链走到落地。<span class="proj-meta">个人项目 · 2026.06</span></p>
+    <div class="sec-head"><div class="sec-num">02</div><div><h2>爆款拆解 → 内容标准 → 过审改写<span class="tag">个人项目 · 2026.06</span></h2></div></div>
+    <p class="sec-sub">拆解同题材爆款的长文解构，结论直接变成自建长篇的生产标准：风格圣经、配额大纲、控稿模版、过审词表，一条链走到落地；并且真的按这套标准写出了正文、做了过审改写。</p>
 
-    <h3>五维拆解法</h3>
+    <h3>五维拆解法：拆机制，不复述剧情</h3>
     <div class="grid3">
-      <div class="card2"><h4>内核</h4><p>「反叛」升级为「规则性湮灭」；熟悉的文化符号与本土民俗做错位缝合，形成题材独有的恐惧来源。</p></div>
-      <div class="card2"><h4>叙事结构</h4><p>四段式收紧：潜行窥探 → 寄生侵蚀 → 重叠绝户 → 终局闭环；系统数值不是外挂，而是主角的倒计时指针。</p></div>
-      <div class="card2"><h4>视觉美学</h4><p>死绿 / 惨白 / 猩红 / 焦黑的色彩红线；用概念与民俗符号替代生理描写——既是风格，也是能过审的底层支撑。</p></div>
-      <div class="card2"><h4>主角人设</h4><p>动机不是复仇而是「给自己送终」；掌控感来自极端恶意而非道德正确——这是能撑起长篇的稀缺人设。</p></div>
-      <div class="card2"><h4>商业化</h4><p>提炼可宣发的钩子：46 字简介、136 字极致开篇、每卷一个视觉奇观，明确"读者为什么追"。</p></div>
-      <div class="card2"><h4>拆解产出</h4><p>解构报告 → 风格圣经 → 配额大纲 → 控稿模版 → 过审词表，直接接到自建长篇生产上。</p></div>
+      <div class="card"><h4>内核</h4><p>「反叛」升级为「规则性湮灭」；熟悉的文化符号与本土民俗做错位缝合，形成题材独有的恐惧来源。</p></div>
+      <div class="card"><h4>叙事结构</h4><p>四段式收紧：潜行窥探 → 寄生侵蚀 → 重叠绝户 → 终局闭环；系统数值不是外挂，而是主角的倒计时指针。</p></div>
+      <div class="card"><h4>视觉美学</h4><p>死绿 / 惨白 / 猩红 / 焦黑的色彩红线；用概念与民俗符号替代生理描写——既是风格，也是能过审的底层支撑。</p></div>
+      <div class="card"><h4>主角人设</h4><p>动机不是复仇而是「给自己送终」；掌控感来自极端恶意而非道德正确——这是能撑起长篇的稀缺人设。</p></div>
+      <div class="card"><h4>商业化</h4><p>提炼可宣发的钩子：46 字简介、136 字极致开篇、每卷一个视觉奇观，明确"读者为什么追"。</p></div>
+      <div class="card"><h4>拆解产出</h4><p>解构报告 → 风格圣经 → 配额大纲 → 控稿模版 → 过审词表，直接接到自建长篇生产上。</p></div>
     </div>
 
     <h3>审核标准 · 风格圣经四条铁律（节选）</h3>
     <div class="grid2">
-      <div class="card2"><h4>刚性数字配额</h4><p>每卷章数、每章字数、单卷总字数都锁死区间，不允许"写 high 了"。</p></div>
-      <div class="card2"><h4>剧情零自作主张</h4><p>只做文字与意象的渲染引擎，不做剧情决定者；严禁擅改主线、严禁擅自让配角死亡。</p></div>
-      <div class="card2"><h4>美学红线</h4><p>禁用仙侠词汇，强制使用指定意象清单，避免风格漂移。</p></div>
-      <div class="card2"><h4>严禁早爆</h4><p>主角身份与核心记忆不得提前泄底，悬念按卷分批释放。</p></div>
+      <div class="card"><h4>刚性数字配额</h4><p>每卷章数、每章字数、单卷总字数都锁死区间，不允许"写 high 了"。</p></div>
+      <div class="card"><h4>剧情零自作主张</h4><p>只做文字与意象的渲染引擎，不做剧情决定者；严禁擅改主线、严禁擅自让配角死亡。</p></div>
+      <div class="card"><h4>美学红线</h4><p>禁用仙侠词汇，强制使用指定意象清单，避免风格漂移。</p></div>
+      <div class="card"><h4>严禁早爆</h4><p>主角身份与核心记忆不得提前泄底，悬念按卷分批释放。</p></div>
     </div>
 
     <h3>过审改写 · 四条异化轴心</h3>
-    <p class="note" style="margin-top:0;margin-bottom:12px;">目标是在不降低恐怖感与冲击力的前提下把违规风险改写掉——降维血腥，升维恐怖。</p>
+    <p class="note" style="margin-top:0;margin-bottom:14px;">目标是在不降低恐怖感与冲击力的前提下把违规风险改写掉——降维血腥，升维恐怖。</p>
     <div class="scroll">
       <table class="tbl">
-        <thead><tr><th>轴心</th><th>做法</th><th>示例</th></tr></thead>
+        <thead><tr><th>轴心</th><th>做法</th><th>改写公式示例</th></tr></thead>
         <tbody>
-          <tr><td class="num">概念异化</td><td>生理 → 概念：不写器官如何流出，写"盛放罪孽与因果的容器"</td><td>碳酸钙的白 → 万灵寂灭后的惨白劫灰</td></tr>
-          <tr><td class="num">高维污染</td><td>解剖 → 仙佛畸变：把伤害写成天道对凡人的因果同化</td><td>神经 / 痛觉 → 灵台剧震、神魂如遭寸桀</td></tr>
+          <tr><td class="num">概念异化</td><td>生理 → 概念：不写器官如何流出，写"盛放罪孽与因果的容器"</td><td>烂肚子 / 肠子流出 → 躯壳如纸扎般自溶，三毒化作浊流自命门破开</td></tr>
+          <tr><td class="num">高维污染</td><td>解剖 → 仙佛畸变：把伤害写成天道对凡人的因果同化</td><td>神经 / 痛觉 → 灵台剧震、神魂如遭寸桀、因果线生生扯断之痛</td></tr>
           <tr><td class="num">民俗诡异</td><td>暴力 → 丧葬仪式：纸扎、缝尸、走阴、赶尸、庙祭</td><td>尸体在动 → 作活的纸扎、尚未回魂的走尸</td></tr>
           <tr><td class="num">心理惊悚</td><td>生理痛苦 → 认知崩塌：少写"痛"，多写反自然、寂静、未知声音</td><td>腹痛 → 吞食他人临终执念，因果逆刃沿喉管寸寸割裂灵台</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">配套还有一份违规词 → 替换词的对照矩阵，供写手自查；审稿时按矩阵核，不靠个人语感。</p>
+    <p class="note">配套还有一份违规词 → 替换词的对照矩阵与「去西式化」铁律（禁用基因、细胞、神经、碳酸钙等现代解剖词汇），供写手自查；审稿时按矩阵核，不靠个人语感。</p>
+
+    <div class="callout">
+      <div class="t">不止写标准，还按标准实操了一遍</div>
+      <p>同一卷正文保留未删减与删减两稿（各约 3.4 万 / 3.8 万字）。对照可见改写确实落地：<b>直白生理词「肠子」清零、「神经」由 8 处减到 4 处，而「业障 / 因果」这类异化表达从 0 处增加到 23 处</b>——血腥没有删掉，是被换了一种更狠的写法。</p>
+    </div>
   </div>
 </section>
 
 <!-- ===== 03 结构与节奏 ===== -->
-<section id="structure">
+<section id="structure" class="c">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">03</span><h2>结构与节奏：把「好看」写成配额</h2></div>
-    <p class="sec-sub">长篇最怕节奏失控。做法是把节奏从感觉变成硬指标：单章目标、钩子密度、每卷的真败与硬回报，全部写进施工稿，谁来写结果都一样。<span class="proj-meta">个人项目 · 2026.06 / 2026.08</span></p>
+    <div class="sec-head"><div class="sec-num">03</div><div><h2>结构与节奏：把「好看」写成配额<span class="tag">个人项目 · 2026.08</span></h2></div></div>
+    <p class="sec-sub">长篇最怕节奏失控。做法是把节奏从感觉变成硬指标：单章目标、钩子密度、每卷的真败与硬回报，全部写进施工稿，谁来写结果都一样。代表产出：八卷 848 章逐章大纲，中文 310,456 字。</p>
 
     <h3>八卷 848 章 · 第一遍阅读合同</h3>
     <div class="grid2">
-      <div class="card2">
+      <div class="card">
         <h4>章与轮</h4>
         <ul class="clean">
           <li>单章目标 18 字以内可说清，开篇即发生事</li>
@@ -333,7 +417,7 @@
           <li>十章必须有三答案、两次智胜、一场大动作、一次真败、一次关系爆炸</li>
         </ul>
       </div>
-      <div class="card2">
+      <div class="card">
         <h4>解释与回报</h4>
         <ul class="clean">
           <li>技术解释最多三步：看见异常、人物下注、世界给结果</li>
@@ -357,33 +441,143 @@
     <p class="note">每卷都有闭环，不靠「其实一切都是更大阴谋」取消读者已经拿到的答案——这是长篇改编成短剧时最常被砍坏的地方，也是审稿时最该盯的地方。</p>
 
     <h3>刚性配额：单卷 30–35 章怎么排</h3>
-    <div class="grid2">
-      <div class="card2">
-        <h4>配额表</h4>
-        <ul class="clean">
-          <li>3 个大高潮块，每块 4–5 章，共 12–15 章</li>
-          <li>5 个小高潮块，每块 2 章（铺垫＋爆发），共 10 章</li>
-          <li>8–10 章日常与过渡（潜行、疗伤、人物动态）</li>
-          <li>单卷约 6–7 万字；全书 14 卷约 84–100 万字</li>
-        </ul>
-      </div>
-      <div class="card2">
-        <h4>反规律铁律 + 钩子密度</h4>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>结构层次</th><th>内容 / 节奏配置</th><th>预计章节数</th><th>预计字数（每章 2000 字）</th></tr></thead>
+        <tbody>
+          <tr><td class="num">小高潮</td><td>5 个民俗小高潮，每个「铺垫＋爆发」约 2 章</td><td>10 章</td><td>约 20,000 字</td></tr>
+          <tr><td class="num">大高潮</td><td>3 个灭世大高潮，每块 4–5 章</td><td>12–15 章</td><td>约 24,000–30,000 字</td></tr>
+          <tr><td class="num">日常与过渡</td><td>开局潜行、自残疗伤、系统交互、四人组动态</td><td>8–10 章</td><td>约 16,000–20,000 字</td></tr>
+          <tr><td class="num">单卷合计</td><td>一卷完整体量</td><td>30–35 章</td><td>约 60,000–70,000 字</td></tr>
+          <tr><td class="num">全书合计</td><td>14 卷终局闭环</td><td>420–490 章</td><td>约 84–100 万字</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2" style="margin-top:16px;">
+      <div class="card">
+        <h4>反规律铁律</h4>
         <ul class="clean">
           <li>严禁按「日常 → 小高潮 → 大高潮」平铺直叙，三类块必须乱序交错</li>
           <li>每章大纲必须标节奏标签：过渡 / 小高潮铺垫 / 小高潮爆发 / 大高潮第 N 阶段</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>钩子密度</h4>
+        <ul class="clean">
           <li>正文每 300 字必须埋一个钩子，并归入三型：视觉诡异突变 / 信息因果炸弹 / 危机绝对逼近</li>
+          <li>单章 2000–2500 字，剧情绝对复刻大纲，不允许写手自作主张改主线</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 04 机甲样片 ===== -->
-<section id="showreel">
+<!-- ===== 04 世界观与设定 ===== -->
+<section id="world" class="c">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">04</span><h2>科幻机甲对决 · 月表样片</h2></div>
-    <p class="sec-sub">原创双角色科幻短片，18.8 秒，原片 1920×1080。从角色设定、场景锚定到逐秒分镜提示词独立完成；线上为 720p 压缩版。<span class="proj-meta">2026.12</span></p>
+    <div class="sec-head"><div class="sec-num">04</div><div><h2>世界观与设定：能把一个宇宙的规则写死<span class="tag">个人项目 · 2026.07</span></h2></div></div>
+    <p class="sec-sub">《大渊宇宙：创世白皮书》——东方暗黑史诗向的至高设定全集，12 页、约 8,600 字。不是散点设定，而是可被正文直接引用的规则系统：力量体系、异化规则、代价机制、势力结构全部闭合。</p>
+    <div class="grid3">
+      <div class="card"><h4>底层法则</h4><p>以「天道生疮、渊煞倒灌」取代灵气体系：高维天道是已寂灭的法则空壳，力量本源来自散落的阴浊气与星骸。</p></div>
+      <div class="card"><h4>异化规则</h4><p>沾染渊煞不写血肉畸变，而写「物质降级与概念扭曲」——琉璃玉石化、紫檀木质化、青铜锈迹，代价是失去七情六欲。</p></div>
+      <div class="card"><h4>凡人路线</h4><p>没有灵根与仙缘，凡人靠精铁斩马刀、三眼铳与朱砂铅弹——用极致物理火炮对抗高维诡异，给长篇留出可持续的升级路径。</p></div>
+    </div>
+    <p class="note">设定集的价值在于「可执行」：每条规则都写清了触发条件、代价与可见后果，写手照着写不会自相矛盾，审稿时也能按规则查错。</p>
+  </div>
+</section>
+
+<!-- ===== 05 短剧拆解与趋势调研 ===== -->
+<section id="drama" class="c">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">05</div><div><h2>短剧拆解与趋势调研：拆的是机制，不是剧情<span class="tag">公开数据 · 2026</span></h2></div></div>
+    <p class="sec-sub">以下三部是 2026 年真实上榜作品，数据来自 DataEye 及平台公开榜单。每部只回答三个问题：钩子放在哪、爽点靠什么撑、为什么能跑出量。结论直接对应内容编辑的日常工作——审核时看什么、优化时改哪里。</p>
+
+    <div class="drama">
+      <div class="drama-head"><span class="t">《离婚后，爸妈带我走上巅峰》</span><span class="d">真人微短剧 · 73 集 · 单集约 2 分 40 秒 · 2026.05.04 上线</span></div>
+      <div class="drama-facts">
+        <span class="fact">截至 6/30 播放 <b>30.62 亿</b></span>
+        <span class="fact">创真人微短剧播放量新高</span>
+        <span class="fact">上半年唯一热力值超 <b>4000 万</b> 的真人剧</span>
+        <span class="fact">标签：都市日常 / 打脸虐渣 / 大男主</span>
+      </div>
+      <ul class="chain">
+        <li><b>标题即钩子，且换掉了爽感来源。</b>「离婚后」给出强冲突起点，但主语是「爸妈」——爽点从"我自己逆袭"变成"父母替我撑腰"，情绪从个人复仇升级为家庭亲情补偿，受众面比纯大男主更宽。</li>
+        <li><b>反差设定做悬念，不做开场。</b>「隐形豪门父母＋落魄儿子」的反差没有在第一集摊牌，而是先用"看似平凡的父母"制造认知落差，把身份揭晓压到中段的同学聚会——把一次性爆点拆成长尾悬念。</li>
+        <li><b>密度直接写在规格里。</b>73 集、单集 2 分 40 秒、每分钟一个爽点：单集信息密度与钩子频率是完播率的直接变量，审核时该看的是"这一集有几个钩子"，而不是"这段台词好不好"。</li>
+        <li><b>数据侧证：头部在集中。</b>上半年真人剧热力值整体腰斩、厂商转向提质减量，但该剧单剧热力值破 4000 万（当期唯一）——说明单部精品的杠杆在变大，铺量的性价比在下降。</li>
+      </ul>
+    </div>
+
+    <div class="drama">
+      <div class="drama-head"><span class="t">《十八岁太奶奶驾到，重整家族荣耀》第四部</span><span class="d">系列 IP · 红果短剧 · 2026 春节档</span></div>
+      <div class="drama-facts">
+        <span class="fact">播前预约 <b>破千万</b></span>
+        <span class="fact">预约用户贡献 <b>46.45%</b> 首播流量</span>
+        <span class="fact">上线登顶热播 / 新剧 / 热搜三榜第一</span>
+        <span class="fact">春节档观看量 <b>破 20 亿</b></span>
+        <span class="fact">前三部在红果总播放 <b>超 120 亿</b></span>
+      </div>
+      <ul class="chain">
+        <li><b>系列 IP 的资产不是剧情，是人物关系与身份设定。</b>前三部攒下的 120 亿播放，本质是"太奶奶"这个身份设定的认知资产；第四部不必重新立人设，所以可以把篇幅全部用在制造新冲突上。</li>
+        <li><b>预约机制把首播流量前置。</b>预约用户贡献 46.45% 的首播流量，意味着续作的冷启动风险被提前消化——内容侧的推论是：续集要按"存量唤醒"设计，开篇必须承接前作关系，而不是另起一段。</li>
+        <li><b>续作要解决新鲜感，不是解释前情。</b>第四部仍能破 20 亿，说明系列疲劳的解药是新人物 / 新对手 / 新规则，不是把上一部的答案再讲一遍——这正是审稿时最该拦的"水续集"。</li>
+      </ul>
+    </div>
+
+    <div class="drama">
+      <div class="drama-head"><span class="t">《谁说纨绔不能当状元》</span><span class="d">AI 漫剧 · 3D 漫 · 抖音 AI 剧热播榜</span></div>
+      <div class="drama-facts">
+        <span class="fact">播放增量 <b>25.79 亿</b>，全榜第一</span>
+        <span class="fact">当期唯一破 20 亿的作品</span>
+        <span class="fact">出品方仅 1 席即登顶（单剧产出居首）</span>
+      </div>
+      <ul class="chain">
+        <li><b>题材钩子是"身份错配"。</b>纨绔（最不像读书人的人）＋状元（最需要苦读的结果），一句话就能说清反差，适合短视频端的瞬时理解成本。</li>
+        <li><b>3D 漫的胜负手在资产复用。</b>角色、场景资产可跨集复用，续作直接继承上一季底子，边际成本下降、适合批量供给——这解释了 2026 暑期红果百强榜 100 席全部为 3D 漫的结构性结果。</li>
+        <li><b>对内容编辑的直接结论：</b>AI 漫剧的竞争点已经从"能不能生成"转到"资产复用率＋系列化运营"，所以审核与优化要盯的是设定一致性与续作钩子，而不是单集画面精度。</li>
+      </ul>
+    </div>
+
+    <div class="callout cyan">
+      <div class="t">趋势结论：铺量失效，审核重点要换</div>
+      <p>2026 年 10 月，抖音端 AI 剧漫剧新剧达 5.68 万部，但 <b>1.89% 的剧拿走了 67.5% 的播放增量</b>；同期红果单月处置超 2 万部低质同质化微短剧，系列剧规模系数正式取消，广电总局启动为期两个月的专项治理。<b>推论：内容编辑的价值不在"卡合规底线"，而在识别同质化、给出差异化改写方案</b>——这也是我把拆解结论写成标准模版和词表的原因。</p>
+    </div>
+    <p class="note">数据来源：DataEye 研究院 / DataEye-ADX 行业版公开榜单与月报（2026 上半年、2026 暑期档、2026 年 10 月），红果短剧与抖音平台公开信息；具体出处见交接说明。</p>
+  </div>
+</section>
+
+<!-- ===== 06 商业化落地 ===== -->
+<section id="kdp" class="c">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">06</div><div><h2>商业化落地：把内容一路做到上架<span class="tag">个人项目 · 2026</span></h2></div></div>
+    <p class="sec-sub">亚马逊 KDP 自出版项目：独立走完「选材立项 → 内页设计 → 英文文案 → 封面 → 上架词条」全流程，产出一本英文 Advanced Chess Analysis Journal（内页 206 页＋功能页 200 页）。</p>
+    <div class="grid2">
+      <div class="card">
+        <h4>内容侧</h4>
+        <ul class="clean">
+          <li>选材立项：确定品类与差异化卖点，写成可执行的立项方案</li>
+          <li>内页信息架构：对局元数据、技术统计、复盘栏位、心理复盘分区设计</li>
+          <li>英文词段与上架词条：标题、关键词、卖点文案</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>交付侧</h4>
+        <ul class="clean">
+          <li>内页 206 页＋功能页 200 页＋前页 / 末尾页，版式统一可批量印制</li>
+          <li>封面与预览页按平台规格输出</li>
+          <li>整套文件可直接提交平台审核</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">这段经历说明我不只会在内容内部打转：选题、卖点、上架文案、平台规格都能自己闭环，跟内容编辑岗里的"爆款趋势调研""内容优化输出"是同一套能力。</p>
+  </div>
+</section>
+
+<!-- ===== 07 机甲样片 ===== -->
+<section id="showreel" class="p">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">07</div><div><h2>科幻机甲对决 · 月表样片<span class="tag">2026.12</span></h2></div></div>
+    <p class="sec-sub">原创双角色科幻短片，18.8 秒，原片 1920×1080。从角色设定、场景锚定到逐秒分镜提示词独立完成；线上为 720p 压缩版。</p>
 
     <div class="video-main">
       <video src="assets/video/showreel.mp4" poster="assets/poster/showreel.jpg" controls preload="metadata"></video>
@@ -407,24 +601,25 @@
   </div>
 </section>
 
-<!-- ===== 05 虚拟偶像资产工程 ===== -->
-<section id="idol">
+<!-- ===== 08 虚拟偶像资产 ===== -->
+<section id="idol" class="p">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">05</span><h2>原创虚拟偶像角色资产工程</h2></div>
-    <p class="sec-sub">从 0 搭建可直接交接下游制作的角色资产库：角色圣经、交付级四视图、动作与表情库、资产台账，并以锁定脸模作为唯一身份锚点。<span class="proj-meta">2026.07–08</span></p>
+    <div class="sec-head"><div class="sec-num">08</div><div><h2>原创虚拟偶像角色资产工程<span class="tag">2026.07–08</span></h2></div></div>
+    <p class="sec-sub">从 0 搭建可直接交接下游制作的角色资产库：角色圣经、交付级四视图、动作与表情库、资产台账，并以锁定脸模作为唯一身份锚点。</p>
 
     <div class="video-row">
       <div class="video-main">
         <video src="assets/video/idol-dance.mp4" poster="assets/poster/idol-dance.jpg" controls preload="metadata"></video>
       </div>
       <div>
-        <div class="stat-row">
-          <div class="stat"><div class="n">124</div><div class="l">张交付资产图</div></div>
-          <div class="stat"><div class="n">27</div><div class="l">份规格 / 验收文档</div></div>
-          <div class="stat"><div class="n">269</div><div class="l">条资产台账记录</div></div>
+        <div class="grid2" style="gap:12px;">
+          <div class="stat p" style="padding:14px 16px;"><div class="n" style="font-size:22px;">124</div><div class="l">张交付资产图</div></div>
+          <div class="stat p" style="padding:14px 16px;"><div class="n" style="font-size:22px;">27</div><div class="l">份规格 / 验收文档</div></div>
+          <div class="stat p" style="padding:14px 16px;"><div class="n" style="font-size:22px;">269</div><div class="l">条资产台账记录</div></div>
+          <div class="stat p" style="padding:14px 16px;"><div class="n" style="font-size:22px;">4K</div><div class="l">四视图母板 2160×3840</div></div>
         </div>
-        <ul class="notes">
-          <li><b>四视图母板</b>4K 2160×3840，含 T 姿四视图、手部 / 脚部特写、全身动作库、面部表情库，均已锁定版本</li>
+        <ul class="clean" style="margin-top:16px;">
+          <li><b>四视图母板</b> 4K 2160×3840，含 T 姿四视图、手部 / 脚部特写、全身动作库、面部表情库，均已锁定版本</li>
           <li><b>脸模锁定 v1.2</b> 写入 SHA-256 校验，后续服饰与动作均以锁定脸模为唯一身份锚点，解决跨批次身份漂移</li>
           <li>输出 3 套服装四视图方案；另有 7680×4320 动态母版 16.5 秒</li>
           <li>用即梦完成「只替换背景、保持人物与动作不变」的局部改写</li>
@@ -432,19 +627,19 @@
       </div>
     </div>
 
-    <div class="gallery">
+    <div class="gallery g2">
       <div class="g-card"><img src="assets/img/idol-avatar.jpg" alt="虚拟偶像头像"><div class="g-cap">角色头像</div></div>
-      <div class="g-card wide"><img src="assets/img/idol-poster.jpg" alt="角色海报"><div class="g-cap">角色概念海报</div></div>
       <div class="g-card"><img src="assets/img/idol-outfit.jpg" alt="服装四视图方案"><div class="g-cap">服装四视图方案 · 复古棕砂</div></div>
+      <div class="g-card wide"><img src="assets/img/idol-poster.jpg" alt="角色海报"><div class="g-cap">角色概念海报</div></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 06 AI 短片系列 ===== -->
-<section id="shorts">
+<!-- ===== 09 AI 短片系列 ===== -->
+<section id="shorts" class="p">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">06</span><h2>AI 短片系列 · 8 集成片</h2></div>
-    <p class="sec-sub">独立完成选题、提示词、抽卡筛选、剪辑节奏与成片输出，按集迭代版本（v2 / v3）。8 集累计约 216 秒，1280×720，单集 11.7–60 秒。<span class="proj-meta">2026.11–12</span></p>
+    <div class="sec-head"><div class="sec-num">09</div><div><h2>AI 短片系列 · 8 集成片<span class="tag">2026.11–12</span></h2></div></div>
+    <p class="sec-sub">独立完成选题、提示词、抽卡筛选、剪辑节奏与成片输出，按集迭代版本（v2 / v3）。8 集累计约 216 秒，1280×720，单集 11.7–60 秒。</p>
     <div class="ep-grid">
       <div class="ep-card"><video src="assets/video/ep01.mp4" poster="assets/poster/ep01.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP01 · 雨林飞瀑</div><div class="d">60 秒 · 含音轨</div></div></div>
       <div class="ep-card"><video src="assets/video/ep02.mp4" poster="assets/poster/ep02.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP02 · 梯田暮色</div><div class="d">26 秒</div></div></div>
@@ -458,11 +653,11 @@
   </div>
 </section>
 
-<!-- ===== 07 AI 仿真人竖屏片段 ===== -->
-<section id="human">
+<!-- ===== 10 仿真人竖屏 ===== -->
+<section id="human" class="p">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">07</span><h2>AI 仿真人竖屏片段</h2></div>
-    <p class="sec-sub">同一锁定身份锚点下的竖屏人像生成测试：多参考图绑定脸模，按景别与场景拆分镜头，逐秒描述动作与光线，多版本抽卡筛选后输出。5 条片段均为 720×1280，时长 6.0–26.9 秒。<span class="proj-meta">2026.11–12</span></p>
+    <div class="sec-head"><div class="sec-num">10</div><div><h2>AI 仿真人竖屏片段<span class="tag">2026.11–12</span></h2></div></div>
+    <p class="sec-sub">同一锁定身份锚点下的竖屏人像生成测试：多参考图绑定脸模，按景别与场景拆分镜头，逐秒描述动作与光线，多版本抽卡筛选后输出。5 条片段均为 720×1280，时长 6.0–26.9 秒。</p>
     <div class="vert-grid">
       <div class="vert-card"><video src="assets/video/vert01.mp4" poster="assets/poster/vert01.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 01 · 近景人像</div><div class="d">26.9 秒 · 720×1280</div></div></div>
       <div class="vert-card"><video src="assets/video/vert02.mp4" poster="assets/poster/vert02.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 02 · 半身人像</div><div class="d">7.1 秒 · 720×1280</div></div></div>
@@ -473,32 +668,32 @@
   </div>
 </section>
 
-<!-- ===== 08 能力与流程 ===== -->
+<!-- ===== 11 能力与流程 ===== -->
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">08</span><h2>能力与工作方式</h2></div>
+    <div class="sec-head"><div class="sec-num">11</div><div><h2>能力与工作方式</h2></div></div>
     <p class="sec-sub">先定标准再动手：把要求写成模版、配额表、词表，谁执行结果都一致；以资产化方式做画面：先锁定身份锚点再批量生成，减少返工，全程版本留痕。</p>
     <div class="cap-grid">
       <div class="cap-card"><h3>审稿与改稿</h3><p>四段式修改单（位置 / 原文 / 原因 / 改写稿），问题定位到句段；人物语调重写、结构性补写、关键场景重写，配套人物声音速查表。</p></div>
       <div class="cap-card"><h3>结构与节奏</h3><p>卷章配额、高潮块排布、钩子密度（每 300 字一钩）、三章一轮「发难—反打—爆点」、卷内真败与卷末硬回报。</p></div>
       <div class="cap-card"><h3>拆解与合规</h3><p>爆款五维解构；过审词表四轴心替换矩阵；微短剧内容规范与 AI 生成标注要求前置到分镜阶段。</p></div>
+      <div class="cap-card"><h3>趋势调研</h3><p>按平台榜单与公开数据做爆款拆解，输出可执行的审核与优化结论，而不是停留在"这部很火"。</p></div>
       <div class="cap-card"><h3>视频生成</h3><p>Seedance 2.5 全能参考（多模态参考）；即梦局部改写、背景替换。</p></div>
       <div class="cap-card"><h3>图像生成</h3><p>Seedream、即梦；角色四视图、T 姿四视图、表情库与动作库产出。</p></div>
       <div class="cap-card"><h3>一致性控制</h3><p>人物 / 服装 / 场景分离引用；脸模锁定作为唯一身份锚点；逐秒动作与镜头描述；负面约束清单。</p></div>
-      <div class="cap-card"><h3>资产与流程</h3><p>角色圣经、YAML 规格、版本锁定、SHA-256 校验、资产台账与变更记录。</p></div>
-      <div class="cap-card"><h3>后期剪辑</h3><p>剪映：剪辑、卡点、字幕、音效；支持 8K 母版导出。</p></div>
+      <div class="cap-card"><h3>资产与后期</h3><p>角色圣经、YAML 规格、版本锁定、SHA-256 校验、资产台账与变更记录；剪映剪辑、卡点、字幕、音效，支持 8K 母版导出。</p></div>
     </div>
   </div>
 </section>
 
 <footer id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">09</span><h2>联系</h2></div>
+    <div class="sec-head"><div class="sec-num">12</div><div><h2>联系</h2></div></div>
     <div class="foot-contact">
       <span><b>电话</b>19084977368</span>
       <span><b>邮箱</b>3352890473@qq.com</span>
     </div>
-    <p class="foot-note">说明：《每周10分钟的尊严》《爷爷尸解那天，封神榜少了我的名字》与全部成片、角色资产为个人原创项目；「五维解构」与内容标准模版来自一次同题材爆款的拆解与自建长篇生产实践，拆解对象为他人作品，文中只提炼方法与机制，不含原作正文。作品集中所有数字（字数、章数、镜头数、时长、资产数）均可在源文件中核对。</p>
+    <p class="foot-note">说明：《每周10分钟的尊严》《爷爷尸解那天，封神榜少了我的名字》《大渊宇宙：创世白皮书》与全部成片、角色资产为个人原创项目；「五维拆解」与内容标准模版来自一次同题材爆款的拆解与自建长篇生产实践，拆解对象为他人作品，文中只提炼方法与机制，不含原作正文；短剧拆解部分引用的是平台与第三方研究机构公开数据与榜单，剧名与数据均可查证。作品集中所有数字（字数、章数、镜头数、时长、资产数）均可在源文件中核对。</p>
   </div>
 </footer>
 

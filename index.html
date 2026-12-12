@@ -38,16 +38,17 @@
     border-bottom: 1px solid var(--border);
   }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 20px; }
-  .nav-brand { font-weight: 700; font-size: 16px; letter-spacing: .5px; white-space: nowrap; }
-  .nav-brand i { font-style: normal; color: var(--red); margin: 0 6px; }
-  .nav-brand em { font-style: normal; color: var(--cyan); }
-  .nav-links { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
+  .nav-brand { font-weight: 700; font-size: 16px; letter-spacing: .5px; white-space: nowrap; color: var(--text); }
+  .nav-brand i { font-style: normal; color: var(--dim); margin: 0 6px; font-weight: 400; }
+  .nav-brand em { font-style: normal; color: var(--text); }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; align-items: center; }
   .nav-links a { color: var(--muted); text-decoration: none; transition: color .15s; }
   .nav-links a:hover { color: var(--text); }
+  .nav-links .sep { width: 1px; height: 14px; background: var(--border); flex: none; }
 
   /* ---------- Hero ---------- */
   header.hero { padding: 72px 0 36px; }
-  .kicker { color: var(--cyan); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+  .kicker { color: var(--muted); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
   .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.2; }
   .hero h1 span { font-size: 19px; font-weight: 400; color: var(--muted); margin-left: 12px; letter-spacing: 0; }
   .role-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 22px; }
@@ -213,6 +214,7 @@
     .nav-links {
       display: flex; width: 100%; overflow-x: auto; gap: 16px;
       font-size: 13.5px; white-space: nowrap; padding-bottom: 4px;
+      flex-wrap: nowrap;
       -webkit-overflow-scrolling: touch; scrollbar-width: none;
     }
     .nav-links::-webkit-scrollbar { display: none; }
@@ -286,7 +288,7 @@
 
 <nav>
   <div class="wrap nav-inner">
-    <div class="nav-brand">于飞扬<i>·</i><em>剧本编辑</em> ＋ 漫剧制作</div>
+    <div class="nav-brand">于飞扬<i>·</i><em>剧本编辑</em> ＋ <em>漫剧制作</em></div>
     <div class="nav-links">
       <a href="#review">审稿改稿</a>
       <a href="#standard">内容标准</a>
@@ -294,7 +296,12 @@
       <a href="#world">世界观</a>
       <a href="#drama">短剧拆解</a>
       <a href="#kdp">商业化</a>
-      <a href="#showreel">成片</a>
+      <span class="sep"></span>
+      <a href="#showreel">机甲样片</a>
+      <a href="#idol">虚拟偶像</a>
+      <a href="#shorts">AI 短片</a>
+      <a href="#human">竖屏</a>
+      <span class="sep"></span>
       <a href="#contact">联系</a>
     </div>
   </div>

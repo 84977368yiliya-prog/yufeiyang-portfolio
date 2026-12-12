@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>于飞扬 · AIGC 内容生成作品集</title>
+<title>于飞扬 · AI 漫剧制作 ＋ 剧本内容编辑 作品集</title>
 <style>
   :root {
     --bg: #0e1013;
@@ -34,7 +34,7 @@
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; }
   .nav-brand { font-weight: 700; letter-spacing: .5px; }
   .nav-brand span { color: var(--red); }
-  .nav-links { display: flex; gap: 22px; font-size: 13.5px; }
+  .nav-links { display: flex; gap: 18px; font-size: 13px; }
   .nav-links a { color: var(--muted); text-decoration: none; }
   .nav-links a:hover { color: var(--text); }
 
@@ -44,7 +44,7 @@
   .hero h1 { font-size: 38px; font-weight: 800; letter-spacing: 1px; }
   .hero h1 span { font-size: 18px; font-weight: 400; color: var(--muted); margin-left: 10px; }
   .hero .role { font-size: 17px; color: var(--text); margin: 12px 0 16px; }
-  .hero .summary { max-width: 720px; color: var(--muted); font-size: 15px; }
+  .hero .summary { max-width: 780px; color: var(--muted); font-size: 15px; }
   .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .chip {
     border: 1px solid var(--border); background: var(--panel);
@@ -57,8 +57,11 @@
   .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
   .sec-num { color: var(--red); font-weight: 700; font-size: 15px; }
   .sec-head h2 { font-size: 23px; font-weight: 700; }
-  .sec-sub { color: var(--muted); font-size: 14px; margin: 6px 0 26px; max-width: 760px; }
+  .sec-sub { color: var(--muted); font-size: 14px; margin: 6px 0 26px; max-width: 780px; }
   .proj-meta { color: var(--muted); font-size: 13px; }
+  h3 { font-size: 16.5px; font-weight: 700; margin: 26px 0 10px; }
+  h3:first-child { margin-top: 0; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
 
   /* ===== 视频 ===== */
   .video-main {
@@ -109,6 +112,44 @@
   .cap-card h3 { font-size: 14.5px; margin-bottom: 8px; }
   .cap-card p { font-size: 13.5px; color: var(--muted); }
 
+  /* ===== 内容线：审稿对照 ===== */
+  .diff { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+  .diff-head { padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--panel-2); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .diff-head .t { font-weight: 600; font-size: 14px; }
+  .diff-head .m { color: var(--muted); font-size: 12.5px; }
+  .diff-body { display: grid; grid-template-columns: 1fr 1fr; }
+  .diff-col { padding: 16px; }
+  .diff-col + .diff-col { border-left: 1px solid var(--border); }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+  .tag.bad { background: rgba(224,68,60,.16); color: #ff8b84; }
+  .tag.good { background: rgba(63,208,216,.14); color: var(--cyan); }
+  .quote { font-size: 13.5px; color: var(--muted); padding-left: 12px; border-left: 2px solid var(--border); margin-bottom: 10px; line-height: 1.75; }
+  .quote.new { border-left-color: var(--cyan); color: var(--text); }
+  .why { font-size: 13px; color: #e9b3ae; background: rgba(224,68,60,.08); border-radius: 8px; padding: 10px 12px; margin-top: 8px; line-height: 1.65; }
+  .why b { color: #ff8b84; }
+
+  /* ===== 内容线：表格 ===== */
+  .scroll { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13px; }
+  .tbl th, .tbl td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .tbl th { background: var(--panel-2); font-weight: 600; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl td.num { color: var(--cyan); font-weight: 700; white-space: nowrap; }
+
+  /* ===== 内容线：卡片与提示 ===== */
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card2 { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card2 h4 { font-size: 14px; margin-bottom: 8px; }
+  .card2 p { font-size: 13.5px; color: var(--muted); }
+  ul.clean { list-style: none; margin-top: 8px; }
+  ul.clean li { position: relative; padding-left: 18px; color: var(--muted); font-size: 13.5px; margin-bottom: 7px; }
+  ul.clean li::before { content: "·"; position: absolute; left: 4px; color: var(--red); font-weight: 700; }
+  .callout { border-left: 3px solid var(--red); background: rgba(224,68,60,.07); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 18px 0; }
+  .callout .t { font-weight: 700; font-size: 13.5px; color: #ff8b84; margin-bottom: 4px; }
+  .callout p { font-size: 13.5px; color: var(--muted); }
+  .callout p b { color: var(--text); }
+
   /* ===== 页脚 ===== */
   footer { padding: 40px 0 60px; border-top: 1px solid var(--border); }
   .foot-contact { display: flex; flex-wrap: wrap; gap: 26px; font-size: 14px; margin-top: 14px; }
@@ -120,7 +161,9 @@
     .ep-grid { grid-template-columns: repeat(2, 1fr); }
     .vert-grid { grid-template-columns: repeat(3, 1fr); }
     .video-row { grid-template-columns: 1fr; }
-    .cap-grid { grid-template-columns: 1fr; }
+    .cap-grid, .grid2, .grid3 { grid-template-columns: 1fr; }
+    .diff-body { grid-template-columns: 1fr; }
+    .diff-col + .diff-col { border-left: none; border-top: 1px solid var(--border); }
     .nav-links { display: none; }
   }
 </style>
@@ -129,8 +172,11 @@
 
 <nav>
   <div class="wrap nav-inner">
-    <div class="nav-brand">于飞扬 <span>·</span> AIGC</div>
+    <div class="nav-brand">于飞扬 <span>·</span> 漫剧制作 ＋ 剧本编辑</div>
     <div class="nav-links">
+      <a href="#review">审稿改稿</a>
+      <a href="#teardown">爆款拆解</a>
+      <a href="#structure">结构节奏</a>
       <a href="#showreel">机甲样片</a>
       <a href="#idol">角色资产</a>
       <a href="#shorts">短片系列</a>
@@ -142,21 +188,201 @@
 </nav>
 
 <header class="hero wrap">
-  <div class="kicker">Portfolio · AI Content Generation</div>
+  <div class="kicker">Portfolio · AI 漫剧制作 ＋ 剧本内容编辑</div>
   <h1>于飞扬 <span>Yu Feiyang</span></h1>
-  <div class="role">应聘方向：AI 内容生成 / AIGC 制作（AI 漫剧）</div>
-  <p class="summary">能独立跑通「角色资产 → 分镜提示词 → 多参考抽卡 → 动态生成 → 剪辑成片」全流程。先锁定角色与场景锚点再批量生成，以资产化方式控制跨批次一致性，全程版本留痕、可交接。</p>
+  <div class="role">应聘方向：AI 漫剧制作 ／ 内容编辑（短剧方向）</div>
+  <p class="summary">双线能力：既能把剧本审改到能拍，也能把分镜做成片。内容线上，通读 6.7 万字长篇并出具全稿修改方案，拆解同题材爆款后把结论写成可执行的内容标准与过审词表；制作线上，能跑通「角色资产 → 分镜提示词 → 多参考抽卡 → 动态生成 → 剪辑成片」全流程，先锁定角色与场景锚点再批量生成，全程版本留痕、可交接。</p>
   <div class="hero-meta">
     <div class="chip"><b>电话</b>19084977368</div>
     <div class="chip"><b>邮箱</b>3352890473@qq.com</div>
-    <div class="chip"><b>现居</b>成都新都，可赴武汉</div>
   </div>
 </header>
 
-<!-- ===== 01 机甲样片 ===== -->
+<!-- ===== 01 审稿与改稿 ===== -->
+<section id="review">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>审稿与改稿：一套可落地的修改单</h2></div>
+    <p class="sec-sub">《每周10分钟的尊严》长篇初稿 137 页、约 6.7 万字。通读后出具全稿修改总方案：7 处人物语调重写、4 处结构性补充、4 处新增文学细节，并附 7 个人物的声音速查表；另出 7 个关键场景的重写稿。每处修改都是四段式：章节位置 / 原文摘录 / 修改原因 / 完整改写稿。<span class="proj-meta">个人项目 · 2026.05</span></p>
+
+    <div class="callout">
+      <div class="t">诊断结论（先定病根，再动手）</div>
+      <p>全书人物共用同一套「清醒叙述者语法」——所有人都在用精准、克制、富有洞察力的中产知识分子语调说话。问题不在台词内容，而在说话的方式：老谢开口就是医学伦理教授，范佳离开时发表学术论文，连底层士兵都能随时进入哲学框架。改稿原则由此确定：<b>哲学密度只留在叙述者的内心独白里，不从其他人物嘴里流出；让人物用身体、错误、沉默和笨拙说话。</b></p>
+    </div>
+
+    <h3>样例一 · 第一章「埋人那天」：台词过于完整</h3>
+    <div class="diff">
+      <div class="diff-head"><span class="t">刘燕在刚埋完战友后的第一句话</span><span class="m">问题类型：台词生硬 / 人物语调失真</span></div>
+      <div class="diff-body">
+        <div class="diff-col">
+          <span class="tag bad">原文</span>
+          <div class="quote">"他昨天还说，下一回合他想去试试破坏东边的采集路由。"<br>"他说那个如果成了，能多给我们争取三天的信号窗口。"<br>"指挥官……这有意义吗？"</div>
+          <div class="why"><b>修改原因：</b>刘燕的台词太完整——她在刚埋完人的时候回顾战术计划，还把数据价值说出来了。这是一个能「表述」悲痛的人；真实的悲痛是破碎的、跳跃的，说着一件事绕去另一件毫不相关的具体细节，然后停。</div>
+        </div>
+        <div class="diff-col">
+          <span class="tag good">改写稿</span>
+          <div class="quote new">"他那双手套，还在据点。"<br>我没有回答。<br>"上周找了半天，找到了，放在他的铺盖边上。他一直说是谁拿了他的手套，其实就在那儿，在他自己的铺盖底下，他就是不翻。"<br>她停下来，铲了一下冻土，铲子弹回来，她重新扬起来，再铲。<br>"手套还在那儿。"<br>就这样，没有了。</div>
+          <p class="note">原句「这有意义吗」保留，但改放进动作里：她背对着我走在前面，声音被风吹薄了，我也不确定她是在问我还是在问那堆土。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>样例二 · 第五章「那二十分钟你在哪里」：观察越界</h3>
+    <div class="diff">
+      <div class="diff-head"><span class="t">小林追问指挥官昏迷时的状态</span><span class="m">问题类型：人设崩塌 / 信息越界</span></div>
+      <div class="diff-body">
+        <div class="diff-col">
+          <span class="tag bad">原文</span>
+          <div class="quote">"你的眼神不像是刚刚醒的人，更像是一个人回到了一个他不确定是否真实的地方，在核实周围的东西是不是都还在。"</div>
+          <div class="why"><b>修改原因：</b>「在核实周围的东西是不是都还在」是受过专业训练的观察者才有的表述。对方是二十几岁、刚以为指挥官死了的年轻士兵，他的感知应该是模糊的、他自己也说不清楚，而且说到一半会怀疑自己说得对不对。</div>
+        </div>
+        <div class="diff-col">
+          <span class="tag good">改写稿</span>
+          <div class="quote new">"你醒来的时候，你先看天花板。"<br>"嗯。"<br>"然后你看了一圈，然后才说话。感觉……不太对。"<br>他停下来，然后自己摇了摇头：<br>"也不知道刚醒的人应该是什么样，我见过的不多。"<br>……<br>"指挥官，你不是那种会随便死的。"<br>说完加快脚步走了，有点像是为这句话感到后悔。</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>样例三 · 第六章「广播之后」：全员学术化</h3>
+    <div class="diff">
+      <div class="diff-head"><span class="t">老谢与范佳对「关怀」广播的反应</span><span class="m">问题类型：人物声音同质化</span></div>
+      <div class="diff-body">
+        <div class="diff-col">
+          <span class="tag bad">原文</span>
+          <div class="quote">老谢："……这在医学伦理上，有一个词，叫情感钝化……"<br>范佳："这是一种极其高明的话术，因为它把被关怀的对象放在了需要帮助的位置。"</div>
+          <div class="why"><b>修改原因：</b>老谢是做了二十年儿科的医生，不是传播学教授；他的方式是讲一件他亲历过的具体事，不解释那件事意味着什么。范佳的方式是说半句，然后停。</div>
+        </div>
+        <div class="diff-col">
+          <span class="tag good">改写稿</span>
+          <div class="quote new">老谢从角落里说了一个词：<br>"关怀。"<br>大家看向他。他没有解释，继续摆弄他的医疗包，把一卷纱布重新卷了一遍，没卷好，重来。<br>"什么关怀？"小林问。<br>"就是那个词，"</div>
+          <p class="note">同一场戏里，小林只说「她为什么要说那件事……就是觉得奇怪」，阿木全场只说一个字。信息量不减，但每句话都归它该归的人。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>配套工具：人物声音速查表（节选）</h3>
+    <p class="note" style="margin-top:0;margin-bottom:12px;">改完 7 处之后，把标准固化成表，其余章节按表自行校准——这是把「个人审美」变成「可交接标准」的关键一步。</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>人物</th><th>核心语态</th><th>典型句式</th><th>情绪表达</th><th>禁区</th></tr></thead>
+        <tbody>
+          <tr><td class="num">老谢</td><td>做事时说话，说的是案例不是理论，从不解释自己为什么这么说</td><td>"还好。" / "闭眼。" / 无声地做完走开</td><td>摆弄不需要摆弄的东西；重新卷纱布</td><td>绝不说「从医学伦理角度」「话术」「意识形态」这类词</td></tr>
+          <tr><td class="num">刘燕</td><td>说着一件事，说着说着绕去另一件不相关的事，然后不说了</td><td>"他那双手套还在那儿。" / "我有点渴。"</td><td>整理不需要整理的工具包；背对着房间</td><td>不表述自己的情感，连"我很难受"都不说</td></tr>
+          <tr><td class="num">小林</td><td>说到一半停下来；问了问题又说"算了没事"；偶尔失控</td><td>"就是，我觉得——"（停顿）/ "不是，我的意思是——"</td><td>站着、坐下、又站起来</td><td>不说完整的论证</td></tr>
+          <tr><td class="num">阿木</td><td>不说话</td><td>每章一个词，最多一句</td><td>他在哪、怎么站、枪放在哪——这就是他的台词</td><td>超过一句话的任何输出</td></tr>
+          <tr><td class="num">老宋</td><td>技术语言、数字、频段、信号强度；对哲学讨论的反应是换话题</td><td>"信号稳了。" / "你喝多了。"</td><td>不解释，直接换话题</td><td>不主动进入任何形而上讨论</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 爆款拆解与内容标准 ===== -->
+<section id="teardown">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>爆款拆解：拆成可复用的机制，不复述剧情</h2></div>
+    <p class="sec-sub">拆解同题材爆款的长文解构，结论直接变成自建长篇的生产标准：风格圣经、配额大纲、控稿模版、过审词表，一条链走到落地。<span class="proj-meta">个人项目 · 2026.06</span></p>
+
+    <h3>五维拆解法</h3>
+    <div class="grid3">
+      <div class="card2"><h4>内核</h4><p>「反叛」升级为「规则性湮灭」；熟悉的文化符号与本土民俗做错位缝合，形成题材独有的恐惧来源。</p></div>
+      <div class="card2"><h4>叙事结构</h4><p>四段式收紧：潜行窥探 → 寄生侵蚀 → 重叠绝户 → 终局闭环；系统数值不是外挂，而是主角的倒计时指针。</p></div>
+      <div class="card2"><h4>视觉美学</h4><p>死绿 / 惨白 / 猩红 / 焦黑的色彩红线；用概念与民俗符号替代生理描写——既是风格，也是能过审的底层支撑。</p></div>
+      <div class="card2"><h4>主角人设</h4><p>动机不是复仇而是「给自己送终」；掌控感来自极端恶意而非道德正确——这是能撑起长篇的稀缺人设。</p></div>
+      <div class="card2"><h4>商业化</h4><p>提炼可宣发的钩子：46 字简介、136 字极致开篇、每卷一个视觉奇观，明确"读者为什么追"。</p></div>
+      <div class="card2"><h4>拆解产出</h4><p>解构报告 → 风格圣经 → 配额大纲 → 控稿模版 → 过审词表，直接接到自建长篇生产上。</p></div>
+    </div>
+
+    <h3>审核标准 · 风格圣经四条铁律（节选）</h3>
+    <div class="grid2">
+      <div class="card2"><h4>刚性数字配额</h4><p>每卷章数、每章字数、单卷总字数都锁死区间，不允许"写 high 了"。</p></div>
+      <div class="card2"><h4>剧情零自作主张</h4><p>只做文字与意象的渲染引擎，不做剧情决定者；严禁擅改主线、严禁擅自让配角死亡。</p></div>
+      <div class="card2"><h4>美学红线</h4><p>禁用仙侠词汇，强制使用指定意象清单，避免风格漂移。</p></div>
+      <div class="card2"><h4>严禁早爆</h4><p>主角身份与核心记忆不得提前泄底，悬念按卷分批释放。</p></div>
+    </div>
+
+    <h3>过审改写 · 四条异化轴心</h3>
+    <p class="note" style="margin-top:0;margin-bottom:12px;">目标是在不降低恐怖感与冲击力的前提下把违规风险改写掉——降维血腥，升维恐怖。</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>轴心</th><th>做法</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td class="num">概念异化</td><td>生理 → 概念：不写器官如何流出，写"盛放罪孽与因果的容器"</td><td>碳酸钙的白 → 万灵寂灭后的惨白劫灰</td></tr>
+          <tr><td class="num">高维污染</td><td>解剖 → 仙佛畸变：把伤害写成天道对凡人的因果同化</td><td>神经 / 痛觉 → 灵台剧震、神魂如遭寸桀</td></tr>
+          <tr><td class="num">民俗诡异</td><td>暴力 → 丧葬仪式：纸扎、缝尸、走阴、赶尸、庙祭</td><td>尸体在动 → 作活的纸扎、尚未回魂的走尸</td></tr>
+          <tr><td class="num">心理惊悚</td><td>生理痛苦 → 认知崩塌：少写"痛"，多写反自然、寂静、未知声音</td><td>腹痛 → 吞食他人临终执念，因果逆刃沿喉管寸寸割裂灵台</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">配套还有一份违规词 → 替换词的对照矩阵，供写手自查；审稿时按矩阵核，不靠个人语感。</p>
+  </div>
+</section>
+
+<!-- ===== 03 结构与节奏 ===== -->
+<section id="structure">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>结构与节奏：把「好看」写成配额</h2></div>
+    <p class="sec-sub">长篇最怕节奏失控。做法是把节奏从感觉变成硬指标：单章目标、钩子密度、每卷的真败与硬回报，全部写进施工稿，谁来写结果都一样。<span class="proj-meta">个人项目 · 2026.06 / 2026.08</span></p>
+
+    <h3>八卷 848 章 · 第一遍阅读合同</h3>
+    <div class="grid2">
+      <div class="card2">
+        <h4>章与轮</h4>
+        <ul class="clean">
+          <li>单章目标 18 字以内可说清，开篇即发生事</li>
+          <li>三章一轮「发难—反打—爆点」，每轮至少关掉一个短问题</li>
+          <li>十章必须有三答案、两次智胜、一场大动作、一次真败、一次关系爆炸</li>
+        </ul>
+      </div>
+      <div class="card2">
+        <h4>解释与回报</h4>
+        <ul class="clean">
+          <li>技术解释最多三步：看见异常、人物下注、世界给结果</li>
+          <li>智胜必须换回人、车、门、钥匙、证物、路线、时间或旁观者立场</li>
+          <li>硬胜后先给情绪回报，下一场再揭示边界，不在同一段宣布胜利无效</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>每卷的「真败」与「硬回报」（节选三卷）</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>卷</th><th>章数</th><th>情绪曲线</th><th>卷内真败</th><th>卷末硬回报</th></tr></thead>
+        <tbody>
+          <tr><td class="num">一《七日销名》</td><td>108</td><td>丧亲惊惧—职业立足—背叛感—道义压迫—濒死硬战—活着却有人未归</td><td>主角越界表达扩大险情；终局没能救下长期支持他的街坊</td><td>真实活过钟点，刮名者、杀局、寄名与退出全部结清</td></tr>
+          <tr><td class="num">三《沧江水券》</td><td>100</td><td>沉船奇观—三十七户争执—开闸希望—路线误判与死亡—地方重新接权—分流大胜</td><td>主角的材料判断压过现场经验，造成全书第一次直接刺入主角责任的死亡</td><td>真券真印可拼假整体；印身追回；非献祭开闸成功</td></tr>
+          <tr><td class="num">五《尸王无墓》</td><td>100</td><td>尸王恐怖—七家各真—以身硬换—同伴离开—失踪—无名者恢复为人</td><td>身体诱饵方案害同伴补洞；一人永久受限</td><td>七墓一尸真相、死见证用途与本人安葬全部结清</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">每卷都有闭环，不靠「其实一切都是更大阴谋」取消读者已经拿到的答案——这是长篇改编成短剧时最常被砍坏的地方，也是审稿时最该盯的地方。</p>
+
+    <h3>刚性配额：单卷 30–35 章怎么排</h3>
+    <div class="grid2">
+      <div class="card2">
+        <h4>配额表</h4>
+        <ul class="clean">
+          <li>3 个大高潮块，每块 4–5 章，共 12–15 章</li>
+          <li>5 个小高潮块，每块 2 章（铺垫＋爆发），共 10 章</li>
+          <li>8–10 章日常与过渡（潜行、疗伤、人物动态）</li>
+          <li>单卷约 6–7 万字；全书 14 卷约 84–100 万字</li>
+        </ul>
+      </div>
+      <div class="card2">
+        <h4>反规律铁律 + 钩子密度</h4>
+        <ul class="clean">
+          <li>严禁按「日常 → 小高潮 → 大高潮」平铺直叙，三类块必须乱序交错</li>
+          <li>每章大纲必须标节奏标签：过渡 / 小高潮铺垫 / 小高潮爆发 / 大高潮第 N 阶段</li>
+          <li>正文每 300 字必须埋一个钩子，并归入三型：视觉诡异突变 / 信息因果炸弹 / 危机绝对逼近</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 机甲样片 ===== -->
 <section id="showreel">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">01</span><h2>科幻机甲对决 · 月表样片</h2></div>
+    <div class="sec-head"><span class="sec-num">04</span><h2>科幻机甲对决 · 月表样片</h2></div>
     <p class="sec-sub">原创双角色科幻短片，18.8 秒，原片 1920×1080。从角色设定、场景锚定到逐秒分镜提示词独立完成；线上为 720p 压缩版。<span class="proj-meta">2026.12</span></p>
 
     <div class="video-main">
@@ -181,10 +407,10 @@
   </div>
 </section>
 
-<!-- ===== 02 虚拟偶像资产工程 ===== -->
+<!-- ===== 05 虚拟偶像资产工程 ===== -->
 <section id="idol">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">02</span><h2>原创虚拟偶像角色资产工程</h2></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2>原创虚拟偶像角色资产工程</h2></div>
     <p class="sec-sub">从 0 搭建可直接交接下游制作的角色资产库：角色圣经、交付级四视图、动作与表情库、资产台账，并以锁定脸模作为唯一身份锚点。<span class="proj-meta">2026.07–08</span></p>
 
     <div class="video-row">
@@ -214,10 +440,10 @@
   </div>
 </section>
 
-<!-- ===== 03 AI 短片系列 ===== -->
+<!-- ===== 06 AI 短片系列 ===== -->
 <section id="shorts">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">03</span><h2>AI 短片系列 · 8 集成片</h2></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2>AI 短片系列 · 8 集成片</h2></div>
     <p class="sec-sub">独立完成选题、提示词、抽卡筛选、剪辑节奏与成片输出，按集迭代版本（v2 / v3）。8 集累计约 216 秒，1280×720，单集 11.7–60 秒。<span class="proj-meta">2026.11–12</span></p>
     <div class="ep-grid">
       <div class="ep-card"><video src="assets/video/ep01.mp4" poster="assets/poster/ep01.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">EP01 · 雨林飞瀑</div><div class="d">60 秒 · 含音轨</div></div></div>
@@ -232,10 +458,10 @@
   </div>
 </section>
 
-<!-- ===== 04 AI 仿真人竖屏片段 ===== -->
+<!-- ===== 07 AI 仿真人竖屏片段 ===== -->
 <section id="human">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">04</span><h2>AI 仿真人竖屏片段</h2></div>
+    <div class="sec-head"><span class="sec-num">07</span><h2>AI 仿真人竖屏片段</h2></div>
     <p class="sec-sub">同一锁定身份锚点下的竖屏人像生成测试：多参考图绑定脸模，按景别与场景拆分镜头，逐秒描述动作与光线，多版本抽卡筛选后输出。5 条片段均为 720×1280，时长 6.0–26.9 秒。<span class="proj-meta">2026.11–12</span></p>
     <div class="vert-grid">
       <div class="vert-card"><video src="assets/video/vert01.mp4" poster="assets/poster/vert01.jpg" controls preload="metadata"></video><div class="ep-info"><div class="t">片段 01 · 近景人像</div><div class="d">26.9 秒 · 720×1280</div></div></div>
@@ -247,31 +473,32 @@
   </div>
 </section>
 
-<!-- ===== 05 能力与流程 ===== -->
+<!-- ===== 08 能力与流程 ===== -->
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">05</span><h2>能力与工作方式</h2></div>
-    <p class="sec-sub">以资产化方式做内容：先锁定身份锚点再批量生成，减少重复抽卡与返工；版本、来源工具与验收记录全程留痕，便于交接与返修。</p>
+    <div class="sec-head"><span class="sec-num">08</span><h2>能力与工作方式</h2></div>
+    <p class="sec-sub">先定标准再动手：把要求写成模版、配额表、词表，谁执行结果都一致；以资产化方式做画面：先锁定身份锚点再批量生成，减少返工，全程版本留痕。</p>
     <div class="cap-grid">
+      <div class="cap-card"><h3>审稿与改稿</h3><p>四段式修改单（位置 / 原文 / 原因 / 改写稿），问题定位到句段；人物语调重写、结构性补写、关键场景重写，配套人物声音速查表。</p></div>
+      <div class="cap-card"><h3>结构与节奏</h3><p>卷章配额、高潮块排布、钩子密度（每 300 字一钩）、三章一轮「发难—反打—爆点」、卷内真败与卷末硬回报。</p></div>
+      <div class="cap-card"><h3>拆解与合规</h3><p>爆款五维解构；过审词表四轴心替换矩阵；微短剧内容规范与 AI 生成标注要求前置到分镜阶段。</p></div>
       <div class="cap-card"><h3>视频生成</h3><p>Seedance 2.5 全能参考（多模态参考）；即梦局部改写、背景替换。</p></div>
       <div class="cap-card"><h3>图像生成</h3><p>Seedream、即梦；角色四视图、T 姿四视图、表情库与动作库产出。</p></div>
       <div class="cap-card"><h3>一致性控制</h3><p>人物 / 服装 / 场景分离引用；脸模锁定作为唯一身份锚点；逐秒动作与镜头描述；负面约束清单。</p></div>
       <div class="cap-card"><h3>资产与流程</h3><p>角色圣经、YAML 规格、版本锁定、SHA-256 校验、资产台账与变更记录。</p></div>
       <div class="cap-card"><h3>后期剪辑</h3><p>剪映：剪辑、卡点、字幕、音效；支持 8K 母版导出。</p></div>
-      <div class="cap-card"><h3>文本创作</h3><p>剧本拆解、分镜描述、提示词撰写；长篇 AI 辅助创作：小说初稿约 6.7 万字（137 页）、约 31 万字全书大纲。</p></div>
     </div>
   </div>
 </section>
 
 <footer id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">06</span><h2>联系</h2></div>
+    <div class="sec-head"><span class="sec-num">09</span><h2>联系</h2></div>
     <div class="foot-contact">
       <span><b>电话</b>19084977368</span>
       <span><b>邮箱</b>3352890473@qq.com</span>
-      <span><b>意向城市</b>武汉</span>
     </div>
-    <p class="foot-note">到岗说明：目前在成都，需完成租房与安置后赴武汉到岗，具体时间可与用人方协商。</p>
+    <p class="foot-note">说明：《每周10分钟的尊严》《爷爷尸解那天，封神榜少了我的名字》与全部成片、角色资产为个人原创项目；「五维解构」与内容标准模版来自一次同题材爆款的拆解与自建长篇生产实践，拆解对象为他人作品，文中只提炼方法与机制，不含原作正文。作品集中所有数字（字数、章数、镜头数、时长、资产数）均可在源文件中核对。</p>
   </div>
 </footer>
 

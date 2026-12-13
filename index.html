@@ -282,6 +282,27 @@
     .foot-contact { gap: 14px; font-size: 14px; }
     .foot-note { font-size: 12.5px; }
   }
+
+  /* ---------- 作品全文库入口 ---------- */
+  .nav-links a.ext {
+    color: #8fe3ea; border: 1px solid rgba(56,200,210,.4); border-radius: 6px;
+    padding: 3px 10px; font-size: 13.5px;
+  }
+  .nav-links a.ext:hover { background: rgba(56,200,210,.12); color: #8fe3ea; }
+  .portal {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    margin: 34px 0 6px; padding: 24px 26px; text-decoration: none;
+    border: 1px solid var(--border); border-radius: 14px; background: var(--panel);
+    transition: border-color .15s;
+  }
+  .portal:hover { border-color: var(--cyan); }
+  .portal h3 { font-size: 20px; margin-bottom: 8px; letter-spacing: .5px; }
+  .portal p { color: var(--muted); font-size: 14.5px; line-height: 1.75; max-width: 780px; }
+  .portal .btn {
+    border: 1px solid rgba(56,200,210,.5); background: rgba(56,200,210,.12); color: #8fe3ea;
+    border-radius: 8px; padding: 10px 18px; font-size: 14.5px; white-space: nowrap;
+  }
+  .portal:hover .btn { background: rgba(56,200,210,.2); }
 </style>
 </head>
 <body>
@@ -302,6 +323,7 @@
       <a href="#drama">短剧拆解</a>
       <a href="#kdp">商业化</a>
       <span class="sep"></span>
+      <a href="works/index.html" class="ext">作品全文库</a>
       <a href="#contact">联系</a>
     </div>
   </div>
@@ -349,6 +371,14 @@
       </ul>
     </div>
   </div>
+
+  <a class="portal" href="works/index.html">
+    <div>
+      <h3>剧本 · 小说作品全文库</h3>
+      <p>完整文档收录，不是片段也不是标题罗列：《爷爷尸解那天，封神榜少了我的名字》848 章逐章大纲、《每周10分钟的尊严》长篇初稿、暗黑西游正文与过审删减版、《大渊宇宙》设定全集，共 6 部、约 50 万字，可逐章阅读。</p>
+    </div>
+    <span class="btn">进入全文库 →</span>
+  </a>
 </header>
 
 <!-- ===== 01 机甲样片 ===== -->

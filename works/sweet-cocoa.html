@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《热可可三分糖》 · 于飞扬作品全文库</title>
+<style>
+  :root{
+    --bg:#0d0f12; --bg-2:#12151a; --panel:#171b21; --panel-2:#1e232b;
+    --border:#272c35; --border-2:#343a45; --text:#eceef1; --muted:#98a0aa;
+    --dim:#6c7480; --red:#e5483f; --cyan:#38c8d2; --gold:#d9a441;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+    font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .top{
+    position:sticky;top:0;z-index:30;background:rgba(13,15,18,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  }
+  .top-inner{max-width:1240px;margin:0 auto;padding:0 24px;height:56px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .top a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+  .top a:hover{color:var(--text)}
+  .top .ttl{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .layout{max-width:1240px;margin:0 auto;padding:36px 24px 80px;display:flex;gap:40px;align-items:flex-start}
+  .side{width:280px;flex:none;position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;
+    border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:16px 14px}
+  .side h5{font-size:12px;letter-spacing:2px;color:var(--dim);margin-bottom:10px;font-weight:600}
+  .side details{border-top:1px solid var(--border);padding:8px 0}
+  .side details:first-of-type{border-top:none}
+  .side summary{cursor:pointer;font-size:14px;color:var(--text);line-height:1.5;list-style:none}
+  .side summary::-webkit-details-marker{display:none}
+  .side summary::before{content:"▸";color:var(--dim);margin-right:6px;font-size:11px}
+  .side details[open] summary::before{content:"▾"}
+  .side ul{list-style:none;margin:8px 0 0 14px;padding-left:10px;border-left:1px solid var(--border)}
+  .side li{margin:4px 0}
+  .side li a{font-size:13px;color:var(--muted);text-decoration:none;line-height:1.5;display:block}
+  .side li a:hover{color:var(--cyan)}
+  .side .lvl3{font-size:12.5px}
+  .main{flex:1;min-width:0;max-width:820px}
+  .doc-head{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:28px}
+  .kicker{color:var(--muted);font-size:12.5px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+  .doc-head h1{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:.5px}
+  .doc-head .sub{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .meta span{border:1px solid var(--border-2);border-radius:6px;padding:4px 10px;font-size:12.5px;color:var(--muted)}
+  .meta span b{color:var(--text);font-weight:600}
+  .main h2{font-size:22px;margin:38px 0 14px;padding-left:12px;border-left:3px solid var(--red);line-height:1.5}
+  .main h3{font-size:18px;margin:26px 0 10px;color:#dfe3e8;line-height:1.6}
+  .main p{margin:0 0 16px;color:#d6dbe2;text-align:justify}
+  .main p.cast{padding-left:18px;position:relative;color:#cfd5dd}
+  .main p.cast::before{content:"•";position:absolute;left:4px;color:var(--gold)}
+  .main p.bullet{padding-left:18px;position:relative;color:#cfd5dd}
+  .main p.bullet::before{content:"•";position:absolute;left:4px;color:var(--gold)}
+  .doc-foot{margin-top:48px;padding-top:22px;border-top:1px solid var(--border);color:var(--dim);font-size:13.5px;line-height:1.8}
+  .doc-foot a{color:var(--cyan);text-decoration:none}
+  .toc-mobile{display:none}
+  @media (max-width:900px){
+    .side{display:none}
+    .layout{padding:24px 18px 60px}
+    .main h1{font-size:24px}
+    .toc-mobile{display:block;margin-bottom:22px;border:1px solid var(--border);border-radius:10px;
+      background:var(--panel);padding:12px 14px}
+    .toc-mobile summary{cursor:pointer;font-size:14px;color:var(--muted)}
+    .toc-mobile .side-inner{max-height:60vh;overflow:auto;margin-top:10px}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-inner">
+    <a href="index.html">← 作品全文库</a>
+    <div class="ttl">《热可可三分糖》</div>
+    <a href="../index.html">返回作品集</a>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="side">
+    <h5>目录</h5>
+    <details open><summary><a href="#top" style="color:inherit;text-decoration:none">《热可可三分糖》</a></summary><ul>
+      <li class="lvl3"><a href="#s1">一、顶楼的灯</a></li><li class="lvl3"><a href="#s2">二、被记住的细节</a></li><li class="lvl3"><a href="#s3">三、扉页上的名字</a></li><li class="lvl3"><a href="#scraft">本篇节奏设计</a></li>
+    </ul></details>
+  </aside>
+
+  <main class="main">
+    <details class="toc-mobile"><summary>目录</summary><div class="side-inner"><details open><summary><a href="#top" style="color:inherit;text-decoration:none">《热可可三分糖》</a></summary><ul>
+      <li class="lvl3"><a href="#s1">一、顶楼的灯</a></li><li class="lvl3"><a href="#s2">二、被记住的细节</a></li><li class="lvl3"><a href="#s3">三、扉页上的名字</a></li><li class="lvl3"><a href="#scraft">本篇节奏设计</a></li>
+    </ul></details></div></details>
+
+    <div class="doc-head" id="top">
+      <div class="kicker">女频样章 · 甜宠 / 暗恋救赎</div>
+      <h1>《热可可三分糖》</h1>
+      <div class="sub">出版社校对与社恐悬疑作家：加班夜一杯让出去的热可可，牵出他两年前就在找她的心事。细水长流，甜点密集，轻虐不伤人。</div>
+      <div class="meta"><span><b>中文字数</b> 2,019</span><span><b>类型</b> 开篇样章</span><span>甜宠</span><span>暗恋救赎</span><span>都市职场</span></div>
+    </div>
+
+    <h2>人物小传</h2>
+    <p class="cast"><b>温以宁，25，出版社校对。</b>说话轻，走路轻，习惯把最后一口热的留给别人。母亲常年复诊，家里背着债，她把自己的需要压到最低，别人一句“麻烦你了”，她就能熬到凌晨。</p><p class="cast"><b>沈砚，29，悬疑小说作家，笔名砚台。</b>社恐，冷着脸，全社只有他的编辑能搭话。低血糖，胃不好，却总忘记吃饭。</p>
+
+    <h2 id="s1">一、顶楼的灯</h2><p>加班到九点四十，整层楼只剩校对室的灯管还在嗡鸣。</p><p>手机备忘录里压着母亲下月的复诊单，和一张还没还清的账单。她在出版社做了两年校对，工资不算高，胜在安静，不用跟人争。</p><p>温以宁把最后一页清样翻过去，手机震了一下——同事小林发来消息：以宁姐，我妈催我去医院，顶楼沈老师那套《长夜碑》的二校麻烦你替我送上去，门禁卡夹在我工位笔筒里。</p><p>她回了个“好”，合上电脑，顺手把自己还没喝的热可可拎上了。那是楼下便利店七点的打折品，三分糖，她本来打算留着当晚饭。</p><p>顶楼比楼下冷，走廊尽头唯一亮灯的房间门虚掩着。她敲了三下，没人应。</p><p>推门进去的时候，沈砚正从椅子上往下滑。</p><p>她脑子里空了一瞬，手里的清样散了一地。她跑过去扶他，摸到他手背上的温度时才发现他在发抖——低血糖。他眼下一片青黑，桌上的外卖盒还原封不动摞着，三天前的咖啡杯干在杯沿。</p><p>“沈老师？沈砚？”</p><p>他睫毛动了动，睁开眼，先看见她手里的可可，又看见她。</p><p>温以宁这才意识到自己半跪在地、扶着他的胳膊，赶紧退开半步：“对不起，我替小林送清样……你是不是很久没吃东西了？”</p><p>他没说话，接过那杯可可，手指还在抖。盖子被他拧开又拧上，拧了两次。</p><p>“多少钱。”他声音很低。</p><p>“不用，便利店打折的。”她蹲下去捡散落的清样，“你先喝，喝完再说。”</p><p>他低头喝了一口，大概是甜的，又大概是烫的，喉结动了一下。</p><p>窗外的风从门缝里钻进来，她这才发觉自己后背也沁了一层薄汗。人在慌的时候顾不上冷，她以前一直是这样，先顾别人，再顾自己。</p><p>温以宁把清样摞整齐放在桌角，目光扫过他的桌面：稿纸上密密麻麻的批注，红笔圈出的错别字旁边，全是她熟悉的校对记号——那是她自己的记号，留在小林送上去的那一校上。</p><p>原来他每一页都看过。</p><p>他终于把可可放下，指了指桌角的清样：“这一页的标点，是你改的？”</p><p>她点头。</p><p>“改得好。”他说，“比上一版清楚。”</p><p>她愣了一下——做校对的人，字是改在纸缝里的，很少有人注意到是谁改的。</p><h2 id="s2">二、被记住的细节</h2><p>从那天起，顶楼成了她偶尔要去的地方。有时送校样，有时取退改意见。她不多话，放下东西就走，走廊里的高跟鞋声一轻一重。</p><p>沈砚话更少。他不聊稿子以外的事，只在她放下清样时，笔尖顿一下，说“放这儿”。</p><p>变化是从一些细碎的地方开始的。</p><p>她有一次随口提，楼下的芒果班戟闻着就腻，自己芒果过敏。隔了一周，社内下午茶送到顶楼，沈砚把一整盒班戟推给旁边的编辑，说“我不吃这个”。温以宁端着自己的乌龙站在不远处，听见了，没作声。</p><p>下雨天她没带伞，出了大楼才发现雨下得密。她正准备冲去地铁站，身后有人撑了把黑伞过来，伞面斜过来，大半遮在她这边。</p><p>“顺路。”沈砚说。</p><p>他的方向，其实跟地铁相反。</p><p>她后来才从他编辑嘴里听说，沈砚写稿有个习惯，每天晚走整整一个小时。编辑以为他是思路卡壳，要熬夜磨。</p><p>社里开选题会，有人嫌他的稿子人名太绕，建议删一条支线。温以宁在角落记笔记，听见他开口：“那条支线是给结尾垫的，删了，读者到最后会觉得主角空。”顿了顿，他又补了一句，“校对那边也留了批注，意见一样。”所有人回头看她，她笔尖一滞。</p><p>入冬后她手背裂了口子，贴了创可贴。第二天工位上多了一支无香护手霜，没有署名。她问过前台，前台说好像是顶楼那位托人带下来的。</p><p>周末她接母亲复诊，在医院走廊接到小林电话，说沈老师又忘了吃晚饭。她隔着人群叹了口气，绕路去便利店买了三明治，顺手多带了一杯热的。</p><p>她开始下意识把他的口味记在心里：不要香菜，咖啡只喝美式，天冷会咳。这些东西她谁都没说，记在备忘录最底下，跟家里的账单排在一起。</p><p>社里拍年历合照，人挤在书架前。他站在最边上，镜头扫过来的时候，几不可察地往她这边偏了半步。快门按下那一刻，她低头整理稿件，谁都没看见。</p><p>只有温以宁慢慢觉出不对——她加班到几点，顶楼那盏灯就亮到几点；她关灯下楼，那盏灯才跟着灭。</p><h2 id="s3">三、扉页上的名字</h2><p>新书发布会定在月底。《长夜碑》上市首周卖断了加印，演播厅坐满了人。</p><p>温以宁作为校对到场，被安排在最靠边的位置。主持人请作者上台讲几句，沈砚一身深灰西装，站在聚光灯下，先翻到扉页，把题词展示给全场。</p><p>大屏幕上打出那行字：献给那个给过我热可可的人。</p><p>底下一阵小骚动。温以宁的耳朵一下子热了，低头去翻手里的节目单。</p><p>提问环节有人问他，书里那个小人物为什么不肯认命。沈砚看向观众席，停了两秒：“因为总有人记得他难过。”温以宁低下头，指尖把节目单捏出一道折痕。</p><p>发布会散场，人群往外走。她被人潮挤到门边，一件带着凉意的外套忽然搭到她肩上。</p><p>沈砚站在她旁边，手上还拿着那本样书。走廊尽头的风从消防通道灌进来，他声音压得很低，只够她一个人听见。</p><p>“温以宁，”他说，“两年前你在书评区写过一篇长评，说《长夜碑》里那个不肯放下名字的小人物，你替他难过了一整页。我找了很久那个账号。”</p><p>“账号头像是一只普通的猫，简介空着。我翻了三年书评区，只有那一篇，把结尾那个人物写活了。后来我托编辑查校对名单，才知道清样上的红笔痕是你。”</p><p>她猛地抬头。</p><p>“我每天晚走的那一小时，不是在磨稿子。”他把样书翻到扉页，推到她面前，“是等你关灯下班。”</p><p>窗外开始落雨。他把伞从她手里接过去，自然地撑到她头顶，伞沿往她那边倾。</p><p>“以后不用等热可可凉透了，才想起来自己也该喝一口。”他说，“可可我请，三分糖。”</p><p>她抱着样书站在雨里，半天没说出话。藏了那么久的心意，像是被人轻轻接住，放回了手心里。他看她还愣着，把伞又往她那边送了送：“走吧，温校对，送你到地铁站——这回是顺路。”</p><p>散场时编辑在旁边起哄，问扉页那个“给过可可的人”到底是谁。沈砚没接话，只把她落在椅背上的围巾取下来，搭在自己臂弯里，等她来拿。</p>
+
+    <h2 id="scraft">本篇节奏设计</h2>
+    <p class="bullet">开篇钩子：加班夜男主低血糖倒地，女主把自己留作晚饭的可可让出去，三页内立住“软但不卑微”的女主底色。</p><p class="bullet">甜点密集：留着她的校对记号、替她挡掉芒果班戟、反方向撑伞、晚走一小时等她下班。</p><p class="bullet">轻虐底色：女主长期自我压缩，习惯把别人排在前面，情感上不敢抬头。</p><p class="bullet">反转：不是女主单向仰望——男主两年前就在找她；晚走一小时的谜底后置揭出。</p><p class="bullet">长线埋线：书评账号、三分糖可可、黑伞，均可在后文反复回扣。</p>
+
+    <div class="doc-foot">
+      <p>本篇为个人原创女频方向开篇试读样章，用于展示情绪钩子、人物拉扯与女频题材把控；非完整长篇。</p>
+      <p><a href="index.html">← 回到作品全文库</a> · <a href="../index.html">回到作品集首页</a></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>
